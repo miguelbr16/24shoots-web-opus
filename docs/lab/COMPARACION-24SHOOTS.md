@@ -193,3 +193,55 @@ No elijo ganadora por puntos. Por criterio de marca, claridad y conversión, com
 8. **Del conjunto:** el naranja solo para REC, corte y acción (C), y el bloque naranja de cierre de la web actual (B), que ya funciona como cierre en todas las páginas.
 
 Lo siguiente: elegir esta combinación (o la que decidas tras ver el laboratorio) y llevarla a las páginas reales en una rama, con los textos aprobados y los assets pendientes.
+
+---
+
+## Alternativa D · Trabajo + Estudio
+
+Rutas: `/lab/24shoots-comparison/d/trabajo` y `/lab/24shoots-comparison/d/estudio`. En el comparador se activa con «D · Alternativa D» (`?p=trabajo&v=abcd`). D solo existe para Trabajo y Estudio; Servicios y Contacto enlazan a B. A, B y C no se han modificado.
+
+Archivos: `src/lab/compare/D.tsx` (maquetación), `src/lab/compare/d-data.ts` (todas las imágenes y textos, con la lista de sustitución en la cabecera), `src/lab/compare/dui.tsx` (solicitud de portfolio privado, prototipo que no envía nada), estilos `.vd` / `.d-*` en `lab.css`.
+
+### Material real usado (por archivo)
+
+| Bloque | Archivo |
+|---|---|
+| Trabajo · apertura | `/media/imperia-scm/stills/07.jpg` |
+| Huhtamaki | `/media/huhtamaki-50/stills/01.jpg` + `preview.mp4/webm` · ficha `/trabajo/huhtamaki-50` |
+| Oceans Social Club | `/media/home/oceans-reel.{jpg,mp4,webm}`, `oceans-shelf.jpg`, `oceans-detail.jpg` |
+| Alex Navarro | `/media/home/alex-2.jpg` |
+| Aurum Capital Properties | `/media/home/aurum-loop.{jpg,mp4,webm}` |
+| Imperia SCM | `/media/imperia-scm/stills/06.jpg` + `preview.mp4/webm` · ficha `/trabajo/imperia-scm` |
+| Showreel general (nuevo) | `/media/lab/reel-general.{mp4,jpg}`: 16:9, 18 s, cortes de 1,8 s de los previews de los 5 eventos y los loops verticales de Oceans, Aurum, Alex y Physem (verticales con bandas negras) |
+| Selecciones por territorio | `/media/lab/reel-brand.*`, `/media/lab/reel-events.*` |
+| Estudio · collage | `gala-esport-manises/stills/07.jpg`, `home/oceans-shelf.jpg`, `premios-isabel-ferrer/stills/03.jpg`, `home/physem-1.jpg` |
+| Grabar | `/media/home/method-camera.jpg` |
+| Entregar | `huhtamaki-50/stills/09.jpg`, `home/oceans-reel.jpg`, `home/oceans-detail.jpg` |
+
+### Marcadores de posición
+
+- **Showreel general**: montaje de muestra; está pendiente la versión final.
+- **Selección «Campañas»**: «MATERIAL PENDIENTE». Solo hay un proyecto (Aurum), y en la web real se oculta.
+- **Preparar**: «MATERIAL PENDIENTE», a falta de un guion o plan de rodaje real. No se usan fotos que no lo sean.
+- **Javier Renovell**: «FOTOGRAFÍA REAL PENDIENTE». Solo aparecen el nombre y «Fundador».
+- **Equipo y rodajes**: 5 imágenes **TEMPORALES** (`/media/lab/temp-rodaje-*.jpg`). Son fotogramas de las películas de Premios Innovación Valencia (9,5 s, 16,5 s, 68,3 s) y de Imperia SCM (3,5 s, 24,5 s), y muestran el montaje técnico del evento con el equipo de MAS Events. **No son fotos del equipo de 24SHOOTS**, y así lo dice la nota interna. No se usan stock ni IA.
+- **Portfolio privado**: falta decidir quién responde y en qué plazo.
+- **Entregar**: el texto está pendiente de aprobación.
+
+### Justificación de diseño
+
+- **Trabajo** enseña una selección y no un catálogo: 5 proyectos con escalas distintas. Huhtamaki va en cinemascope a todo el ancho. Oceans combina un vertical grande con dos fotos. Alex Navarro es una imagen alta desplazada. Aurum es un vertical pequeño junto a Imperia en 16:9.
+- Cada caso muestra solo datos que ya están en la web. Solo enlazan a ficha los proyectos que tienen una real.
+- El orden es apertura → casos → showreel → «Hay más detrás de cámara» → cierre. La acción principal es pedir el portfolio privado.
+- **Estudio** pone el estudio antes que la persona. El método Pensar → Preparar → Grabar → Entregar se cuenta como una secuencia editorial con ejemplos reales; donde no hay imagen, no se pone ninguna.
+- «Medición y optimización» queda fuera de D: pertenece al seguimiento de los servicios mensuales.
+
+### Lista de sustitución
+
+Todo se cambia en `src/lab/compare/d-data.ts`:
+
+- `team.images[*].src` → fotos reales de making-of.
+- `founder.photo` → foto real de Javier.
+- `reel.general` → showreel final.
+- `reel.slots[campaigns].src` → selección de Campañas cuando haya material.
+- `steps[Preparar].missing` → sustituir por `media` con el guion o plan real.
