@@ -1,9 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CaseRow } from "@/components/CaseRow";
+import "@/components/work/work.css";
+import { Showreel } from "@/components/work/Showreel";
+import { WorkViewer } from "@/components/work/WorkViewer";
 import { FilmPlayer } from "@/components/FilmPlayer";
 import { ClosingBlock } from "@/components/ClosingBlock";
 import { cases, caseMedia, type Case } from "@/content/cases";
+import { allFilms, workCopy, workImages, workProjects, workReel } from "@/content/work-page";
+import { site } from "@/lib/site";
 import { getService } from "@/content/services";
 import { t } from "@/content/copy";
 import { href, serviceSlugs, type Locale } from "@/lib/i18n";
@@ -21,18 +25,99 @@ export const workMeta = (locale: Locale) =>
   });
 
 export function WorkIndex({ locale }: { locale: Locale }) {
-  const c = t(locale);
+  const c = workCopy[locale];
+  const projects = workProjects(locale);
+  const n = projects.length;
+  const labels = {
+    count: c.count(n),
+    hint: c.hint,
+    list: c.list,
+    prev: c.prev,
+    next: c.next,
+    view: c.view,
+    nextAria: projects.map((_, i) => c.nextAria(projects[(i + 1) % n].client)),
+  };
+  const films = allFilms(locale);
   return (
     <>
-      <header className="wrap grid-12 gap-y-6 pt-14 pb-10 md:pt-24 md:pb-16">
-        <h1 className="t-display col-span-12 md:col-span-7">{c.nav.work}</h1>
-        <p className="t-lead col-span-12 max-w-[34ch] text-ash md:col-span-5 md:self-end">{c.work.intro}</p>
-      </header>
-      <div className="wrap pb-16">
-        {cases.map((k, i) => (
-          <CaseRow key={k.slug} c={k} locale={locale} index={i} flip={i % 2 === 1} headingLevel="h2" />
-        ))}
-      </div>
+      <section className="wk-open" aria-labelledby="work-title">
+        <div className="wk-open-img">
+          <Image src={workImages.opening} alt={c.openAlt} fill priority sizes="100vw" quality={70} className="object-cover" />
+        </div>
+        <div className="wk-open-txt">
+          <p className="t-mono">
+            <span className="text-rec">24SHOOTS</span> / {c.title}
+          </p>
+          <h1 id="work-title" className="t-credit">
+            {c.title}
+          </h1>
+          <p className="t-lead">{c.lead}</p>
+          <a className="wk-down t-mono" href="#proyectos">
+            <span aria-hidden>↓</span> {c.seeAll}
+          </a>
+        </div>
+        <span className="wk-credit">{c.credit}</span>
+      </section>
+
+      <section id="proyectos" className="wk-sec wk-projects" aria-label={c.list}>
+        <div className="wrap">
+          <WorkViewer projects={projects} labels={labels} />
+        </div>
+      </section>
+
+      <section className="wk-sec wk-reel" aria-labelledby="reel-title">
+        <div className="wrap wk-reel-in">
+          <div>
+            <p className="t-mono text-rec">{c.reel.kicker}</p>
+            <h2 id="reel-title" className="t-credit">
+              {c.reel.title}
+            </h2>
+            <p className="wk-p">{c.reel.text}</p>
+          </div>
+          <Showreel poster={workReel.poster} mp4={workReel.mp4} label={c.reel.cta} badge={c.reel.badge} badgeShort={c.reel.badgeShort} />
+        </div>
+      </section>
+
+      <section className="wk-behind" aria-labelledby="behind-title">
+        <div className="wk-behind-img">
+          <Image src={workImages.behind} alt={c.behind.alt} fill sizes="(min-width: 861px) 55vw, 100vw" quality={70} className="object-cover" />
+          <span className="wk-credit">{c.behind.credit}</span>
+        </div>
+        <div className="wk-behind-txt">
+          <h2 id="behind-title" className="t-credit">
+            {c.behind.title}
+          </h2>
+          <p className="wk-p">{c.behind.text}</p>
+          <a
+            className="cta-slab mt-8"
+            href={`mailto:${site.contact.email}?subject=${encodeURIComponent(c.behind.subject)}`}
+          >
+            <span>{c.behind.cta}</span>
+            <span aria-hidden>→</span>
+          </a>
+          <p className="t-mono mt-4 text-ash">
+            {c.behind.or}{" "}
+            <a className="text-bone underline underline-offset-4" href={`mailto:${site.contact.email}`}>
+              {site.contact.email}
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <nav className="wk-films" aria-label={c.films}>
+        <div className="wrap">
+          <p className="t-mono text-ash">{c.films}</p>
+          <ul>
+            {films.map((f) => (
+              <li key={f.href}>
+                <Link href={f.href}>{f.client}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
+      <ClosingBlock locale={locale} title={c.closing} tone="dark" />
     </>
   );
 }

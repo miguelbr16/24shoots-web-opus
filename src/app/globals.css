@@ -716,3 +716,8 @@ body {
     animation: none;
   }
 }
+
+/* The floating WhatsApp button must not cover the mobile menu (language link, contact). */
+html[data-menu="open"] [data-whatsapp] {
+  display: none;
+}

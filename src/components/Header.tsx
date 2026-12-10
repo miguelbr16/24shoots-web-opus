@@ -33,6 +33,7 @@ export function Header({ locale }: { locale: Locale }) {
     if (!open) return;
     const root = document.documentElement;
     root.style.overflow = "hidden";
+    root.dataset.menu = "open"; // the floating WhatsApp button hides while the menu is open
     const first = menuRef.current?.querySelector<HTMLElement>("a,button");
     first?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -55,6 +56,7 @@ export function Header({ locale }: { locale: Locale }) {
     document.addEventListener("keydown", onKey);
     return () => {
       root.style.overflow = "";
+      delete root.dataset.menu;
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
