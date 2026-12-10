@@ -1,7 +1,17 @@
 # 24SHOOTS — Laboratorio de comparación: A (antes) · B (tu propuesta) · C (propuesta Claude)
 
 Rama: `claude/lab-comparison`. Ruta: `/lab/24shoots-comparison`. Fecha: 10-12-2026.
-Es un laboratorio aislado: no cambia ninguna página de la web, no se ha desplegado en ningún sitio y no indexa (noindex).
+Es un laboratorio aislado: no cambia ninguna página de la web y no se indexa (noindex).
+
+**Preview:** https://24shoots-lab.miguelborrasroig.workers.dev/lab/24shoots-comparison. Es un Worker propio (`24shoots-lab`, configurado en `wrangler.lab.jsonc`), separado del preview `24shoots-web` y de producción.
+
+Para publicarlo esta rama pasa a **Next.js 16.5.1**: OpenNext ya no compila Next 15, que está fuera de soporte. También se actualizan `@opennextjs/cloudflare` 1.20.20, Wrangler 4 y la configuración de ESLint (configuración plana nativa). La regla nueva `react-hooks/set-state-in-effect` queda como aviso. La web real pasa sus 24 pruebas de interacción y la revisión de accesibilidad y maquetación con Next 16.
+
+Para volver a publicar:
+
+```bash
+npm run cf:build && npx opennextjs-cloudflare deploy -c wrangler.lab.jsonc
+```
 
 ## Cómo abrirlo
 

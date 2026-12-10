@@ -1,12 +1,14 @@
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { FlatCompat } from "@eslint/eslintrc";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
-const compat = new FlatCompat({ baseDirectory: dirname(fileURLToPath(import.meta.url)) });
-
+// eslint-config-next 16 ships native flat configs (no FlatCompat needed).
 const config = [
   { ignores: ["archive/**", ".next/**", ".open-next/**", ".wrangler/**", "node_modules/**", "next-env.d.ts", "cloudflare-env.d.ts"] },
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  ...nextVitals,
+  ...nextTs,
+  // New in eslint-config-next 16. Our effects read browser-only state (matchMedia, URL, window) after
+  // mount on purpose, to avoid hydration mismatches; kept visible as a warning, not a build error.
+  { rules: { "react-hooks/set-state-in-effect": "warn" } },
 ];
 
 export default config;
