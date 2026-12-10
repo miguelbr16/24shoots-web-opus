@@ -1,0 +1,87 @@
+/* Packs and Servicios. Same tokens and the same dark/paper rhythm as Trabajo and Estudio. */
+.pk-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:end;padding-block:clamp(2.5rem,6vw,5rem) clamp(2rem,4vw,3.5rem)}
+.pk-hero h1,.sv-hero h1{font-size:clamp(4.2rem,1rem + 10vw,10rem);line-height:.86;margin:.8rem 0 1.2rem}
+.pk-hero .t-lead,.sv-hero .t-lead{max-width:34ch;color:var(--color-ash)}
+.pk-strip{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0}
+.pk-strip>span{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--color-ink-2)}
+.pk-strip>span:nth-child(2){margin-top:1.4rem}
+.pk-strip figcaption{grid-column:1/-1;color:var(--color-ash);font-size:.62rem}
+.pk-sec{padding-block:clamp(1rem,3vw,2rem) clamp(3rem,6vw,5rem)}
+
+/* comparison: pack columns */
+.pk-grid{border-top:1px solid var(--rule)}
+.pk-row{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule);align-items:center}
+.pk-head{align-items:stretch;border-bottom:0}
+.pk-col{padding:1.6rem 1.4rem 1.4rem;position:relative}
+.pk-col h2{font-size:clamp(1.9rem,1rem + 1.6vw,2.8rem);line-height:.92}
+.pk-col p{margin-top:.8rem;color:var(--color-ash);font-size:.98rem;max-width:30ch}
+.pk-badge{display:inline-block;margin-bottom:.9rem;padding:.3rem .7rem;border-radius:999px;background:var(--color-rec);color:var(--color-ink);font:600 .68rem/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.pk-label{padding:1rem 0;font-size:1rem}
+.pk-cell{display:grid;place-items:center;padding:1rem .5rem;color:var(--color-ash)}
+.pk-yes{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:999px;background:var(--color-rec);color:var(--color-ink);font-size:.9rem}
+.pk-opt{font:500 .72rem/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--color-bone)}
+.pk-foot{border-bottom:0}
+.pk-cta{padding:1.6rem 1.4rem}
+.pk-tabs{display:none}
+/* the first pack (all-in-one) is a lit column */
+.pk-col[data-p="0"],.pk-cell[data-p="0"],.pk-cta[data-p="0"]{background:rgb(232 131 58/.07);box-shadow:inset 1px 0 0 rgb(232 131 58/.5),inset -1px 0 0 rgb(232 131 58/.5)}
+.pk-col[data-p="0"]{box-shadow:inset 1px 0 0 rgb(232 131 58/.5),inset -1px 0 0 rgb(232 131 58/.5),inset 0 1px 0 rgb(232 131 58/.5)}
+.pk-cta[data-p="0"]{box-shadow:inset 1px 0 0 rgb(232 131 58/.5),inset -1px 0 0 rgb(232 131 58/.5),inset 0 -1px 0 rgb(232 131 58/.5)}
+.pk-bridge{border-top:1px solid var(--rule);padding-block:clamp(2.5rem,5vw,4rem)}
+.pk-bridge .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) auto;gap:1rem 2rem;align-items:center}
+.pk-bridge .t-h3{max-width:34ch}
+
+/* services */
+.sv-hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(2rem,4vw,3.5rem)}
+.sv-sec{padding-bottom:clamp(3rem,6vw,5rem)}
+.sv-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.5rem);padding-block:0}
+.sv-card{display:flex;flex-direction:column}
+.sv-media{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--color-ink-2)}
+.sv-media img{transition:transform .7s var(--ease-cut)}
+.sv-card:hover .sv-media img{transform:scale(1.03)}
+.sv-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(14 13 12/.55),transparent 45%)}
+.sv-n{position:absolute;left:1rem;bottom:.8rem;z-index:2;font-size:clamp(2.6rem,1rem + 3vw,4rem);color:var(--color-rec);line-height:.9}
+.sv-pending{position:absolute;inset:1rem;z-index:1;display:grid;place-items:center;border:1px dashed var(--color-rec);color:var(--color-rec);font:600 .72rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.sv-body{padding:1.4rem 0 0;display:flex;flex-direction:column;flex:1}
+.sv-body h2{font-size:clamp(2.2rem,1rem + 2.2vw,3.4rem);line-height:.9}
+.sv-body h2 a:hover{color:var(--color-rec)}
+.sv-line{margin-top:.9rem;color:var(--color-ash);max-width:34ch}
+.sv-gets{margin-top:1.4rem;color:var(--color-ash)}
+.sv-body ul{margin-top:.5rem;border-top:1px solid var(--rule)}
+.sv-body li{padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:.98rem}
+.sv-more{margin-top:auto;padding-top:1.4rem;display:inline-block;color:var(--color-bone)}
+.sv-more:hover{color:var(--color-rec)}
+
+@media(max-width:1100px){
+  .pk-hero{grid-template-columns:minmax(0,1fr)}
+  .pk-strip{max-width:26rem}
+}
+/* mobile: its own composition, not the desktop squeezed */
+@media(max-width:860px){
+  .pk-hero{padding-block:2rem 1.4rem;gap:1.4rem}
+  .pk-hero h1,.sv-hero h1{font-size:clamp(3.8rem,1rem + 16vw,5.4rem);margin:.5rem 0 .8rem}
+  .pk-hero .t-lead,.sv-hero .t-lead{font-size:1.02rem}
+  .pk-strip{max-width:none}
+  .pk-strip>span{aspect-ratio:4/5}
+  .pk-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-bottom:1rem;padding:.25rem;border:1px solid var(--rule);border-radius:999px}
+  .pk-tabs button{min-height:44px;padding:.35rem .3rem;border:0;border-radius:999px;background:none;color:var(--color-bone);font:600 .86rem/1.1 var(--font-sans);font-variation-settings:"wdth" 80;text-transform:uppercase;cursor:pointer}
+  .pk-tabs button[aria-selected="true"]{background:var(--color-rec);color:var(--color-ink)}
+  .pk-grid{border-top:0}
+  .pk-row{grid-template-columns:minmax(0,1fr) auto}
+  .pk-corner{display:none}
+  .pk-head{display:block}
+  .pk-col{padding:1.2rem 0 1rem;box-shadow:none!important;background:none!important}
+  .pk-col h2{font-size:2.6rem}
+  .pk-cell[data-p]{box-shadow:none!important;background:none!important}
+  .pk-foot{display:block}
+  .pk-cta{padding:1.4rem 0 0;box-shadow:none!important;background:none!important}
+  .pk--sel-0 [data-p="1"],.pk--sel-0 [data-p="2"],.pk--sel-1 [data-p="0"],.pk--sel-1 [data-p="2"],.pk--sel-2 [data-p="0"],.pk--sel-2 [data-p="1"]{display:none}
+  .pk-bridge .wrap{grid-template-columns:minmax(0,1fr)}
+  /* services: one card per screen width, name over the photo, text underneath */
+  .sv-hero{padding-block:2rem 1.4rem}
+  .sv-list{grid-template-columns:minmax(0,1fr);gap:2.2rem}
+  .sv-media{aspect-ratio:16/10}
+  .sv-body{padding-top:1rem}
+  .sv-body h2{font-size:2.5rem}
+  .sv-gets{margin-top:1rem}
+}

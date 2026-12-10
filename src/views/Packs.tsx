@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import { compare, packs, type Has } from "@/content/packs";
+import "@/components/offer/offer.css";
+import { PackCompare } from "@/components/offer/PackCompare";
+import { compare, packs } from "@/content/packs";
 import { ClosingBlock } from "@/components/ClosingBlock";
 import { href, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -7,9 +10,11 @@ import { pageMetadata } from "@/lib/seo";
 const copy = {
   es: {
     title: "Packs",
-    intro: "Para marcas que necesitan contenido de forma continuada. Tres formas de trabajar con nosotros mes a mes; cada una se presupuesta según alcance, frecuencia y canales.",
+    intro: "Para marcas que necesitan contenido cada mes. Cada pack se presupuesta según alcance, frecuencia y canales.",
     includes: "Incluye",
     ask: "Pedir propuesta",
+    pick: "Elige un pack",
+    oneOff: "¿Un proyecto puntual?",
     full: "Todo en uno",
     compareTitle: "Qué incluye cada pack",
     compareLead: "De un vistazo: lo que lleva cada uno y lo que no.",
@@ -23,9 +28,11 @@ const copy = {
   },
   en: {
     title: "Packs",
-    intro: "For brands that need content on an ongoing basis. Three ways of working with us month by month; each is quoted to scope, frequency and channels.",
+    intro: "For brands that need content every month. Each pack is quoted to scope, frequency and channels.",
     includes: "Includes",
     ask: "Ask for a proposal",
+    pick: "Pick a pack",
+    oneOff: "A one-off project?",
     full: "All in one",
     compareTitle: "What each pack includes",
     compareLead: "At a glance: what each one has and what it doesn’t.",
@@ -42,125 +49,57 @@ const copy = {
 export const packsMeta = (locale: Locale) =>
   pageMetadata({ locale, title: copy[locale].title, description: copy[locale].meta, paths: { es: href.page("es", "packs"), en: href.page("en", "packs") } });
 
-/** Short column names for the comparison table ("Pack" is implied). */
+/** Short names ("Pack" is implied by the page). */
 const short = (name: string) => name.replace(/^Pack\s+|\s+Pack$/i, "");
 
-function Cell({ v, c }: { v: Has; c: (typeof copy)["es"] }) {
-  if (v === "yes")
-    return (
-      <span className="inline-grid size-7 place-items-center rounded-full bg-rec text-ink" title={c.yes}>
-        <span aria-hidden>✓</span>
-        <span className="sr-only">{c.yes}</span>
-      </span>
-    );
-  if (v === "opt") return <span className="t-mono text-[0.75rem] text-bone/80">{c.opt}</span>;
-  return (
-    <span className="text-ash" title={c.no}>
-      <span aria-hidden>—</span>
-      <span className="sr-only">{c.no}</span>
-    </span>
-  );
-}
+const strip = ["/media/home/oceans-reel.jpg", "/media/home/alex-2.jpg", "/media/home/aurum-loop.jpg"];
+const stripCredit = "Oceans Social Club · Alex Navarro · Aurum Capital Properties";
 
 export function PacksView({ locale }: { locale: Locale }) {
   const c = copy[locale];
+  const cols = packs.map((p, i) => ({
+    slug: p.slug,
+    name: short(p.name[locale]),
+    forWhom: p.forWhom[locale],
+    badge: i === 0 ? c.full : undefined,
+    href: `${href.page(locale, "contact")}?pack=${p.slug}`,
+  }));
+  const rows = compare.map((r) => ({ label: r.label[locale], has: r.has as ("yes" | "no" | "opt")[] }));
   return (
     <>
-      <header className="wrap grid-12 gap-y-6 pt-12 pb-10 md:pt-20 md:pb-16">
-        <h1 className="t-display col-span-12 md:col-span-6">{c.title}</h1>
-        <p className="t-lead col-span-12 max-w-[40ch] text-ash md:col-span-6 md:self-end">{c.intro}</p>
+      <header className="pk-hero wrap">
+        <div>
+          <p className="t-mono text-rec">24SHOOTS / {c.title}</p>
+          <h1 className="t-credit">{c.title}</h1>
+          <p className="t-lead">{c.intro}</p>
+        </div>
+        <figure className="pk-strip" aria-label={stripCredit}>
+          {strip.map((src) => (
+            <span key={src}>
+              <Image src={src} alt="" fill sizes="(min-width: 861px) 14vw, 30vw" quality={68} className="object-cover" />
+            </span>
+          ))}
+          <figcaption className="t-mono">{stripCredit}</figcaption>
+        </figure>
       </header>
 
-      {/* Three packs side by side (stacked on phones). */}
-      <ol className="wrap grid gap-4 pb-16 md:grid-cols-3 md:pb-24">
-        {packs.map((p, i) => (
-          <li key={p.slug} id={p.slug} className={`flex flex-col rounded-3xl border p-6 md:p-8 ${i === 0 ? "border-rec" : "border-bone/15"}`}>
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="t-credit text-[3rem] leading-none text-rec">{p.index}</span>
-              {i === 0 && <span className="t-mono rounded-full bg-rec px-3 py-1 text-[0.7rem] text-ink">{c.full}</span>}
-            </div>
-            <h2 className="t-credit mt-6 text-[clamp(2rem,1rem+2vw,3rem)] leading-[0.95]">{p.name[locale]}</h2>
-            <p className="mt-3 text-ash">{p.forWhom[locale]}</p>
-            <p className="t-mono mt-8 text-ash">{c.includes}</p>
-            <ul className="mt-2 mb-8">
-              {p.includes[locale].map((it) => (
-                <li key={it} className="rule-b flex gap-3 py-2">
-                  <span aria-hidden className="text-rec">✓</span>
-                  {it}
-                </li>
-              ))}
-              {p.optional && <li className="py-2 text-ash">+ {p.optional[locale]}</li>}
-            </ul>
-            <Link href={`${href.page(locale, "contact")}?pack=${p.slug}`} className={`cta-slab cta-slab--block mt-auto ${i === 0 ? "" : "cta-slab--ghost"}`} data-track="cta" data-cta={`pack-${p.slug}`} data-location="packs">
-              <span>{c.ask}</span>
-              <span aria-hidden>→</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-
-      {/* Comparison: what each includes and what the others don't. */}
-      <section className="wrap pb-16 md:pb-24" aria-labelledby="compare-title">
-        <h2 id="compare-title" className="t-h2">
-          {c.compareTitle}
-        </h2>
-        <p className="mt-3 text-ash">{c.compareLead}</p>
-        <div className="mt-8 overflow-hidden rounded-3xl border border-bone/15">
-          <table className="w-full table-fixed border-collapse text-left">
-            <caption className="sr-only">{c.compareTitle}</caption>
-            <thead>
-              <tr className="bg-ink-2">
-                <th scope="col" className="t-mono w-[40%] p-3 align-bottom text-[0.7rem] font-normal text-ash md:w-[46%] md:p-5">
-                  {c.feature}
-                </th>
-                {packs.map((p) => (
-                  <th key={p.slug} scope="col" className="p-2 text-center align-bottom md:p-5">
-                    {/* Phones: the pack letter (as on the cards); larger screens: the name. */}
-                    <span className="t-credit block text-[1.6rem] leading-none text-rec md:hidden" aria-hidden>
-                      {p.index}
-                    </span>
-                    <span className="t-mono mt-1 block text-[0.6rem] leading-tight text-ash md:hidden">{short(p.name[locale]).split(" ")[0]}</span>
-                    <span className="t-credit hidden text-[clamp(0.95rem,0.7rem+1.2vw,1.6rem)] leading-tight md:block">{short(p.name[locale])}</span>
-                    <span className="sr-only md:hidden">{p.name[locale]}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {compare.map((row) => (
-                <tr key={row.label.es} className="border-t border-bone/10">
-                  <th scope="row" className="p-3 text-[0.95rem] font-normal md:p-5 md:text-base">
-                    {row.label[locale]}
-                  </th>
-                  {row.has.map((v, i) => (
-                    <td key={i} className="p-2 text-center md:p-5">
-                      <Cell v={v} c={c} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-              <tr className="hidden border-t border-bone/10 md:table-row">
-                <td className="p-3 md:p-5" />
-                {packs.map((p) => (
-                  <td key={p.slug} className="p-2 text-center md:p-5">
-                    <Link href={`${href.page(locale, "contact")}?pack=${p.slug}`} className="link t-mono text-[0.7rem] md:text-[0.8rem]" data-track="cta" data-cta={`pack-${p.slug}`} data-location="packs-table">
-                      {c.ask}
-                    </Link>
-                  </td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
+      <section className="pk-sec" aria-label={c.compareTitle}>
+        <div className="wrap">
+          <PackCompare packs={cols} rows={rows} labels={{ tabs: c.pick, ask: c.ask, yes: c.yes, no: c.no, opt: c.opt }} />
         </div>
       </section>
 
-      <p className="wrap t-mono pb-16 text-ash">
-        {c.note}{" "}
-        <Link className="link" href={href.page(locale, "services")}>
-          {c.services} →
-        </Link>
-      </p>
-      <ClosingBlock locale={locale} />
+      <section className="pk-bridge">
+        <div className="wrap">
+          <p className="t-mono text-ash">{c.oneOff}</p>
+          <p className="t-h3">{c.note}</p>
+          <Link className="cta-slab cta-slab--ghost" href={href.page(locale, "services")}>
+            <span>{c.services}</span>
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+      </section>
+      <ClosingBlock locale={locale} tone="dark" />
     </>
   );
 }
