@@ -24,7 +24,7 @@ const Cta = ({ to, children, cls = "" }: { to: string; children: string; cls?: s
 );
 const terrHref = (k: string) => `${href("b", "servicios")}#${k}`;
 
-function Chrome({ page, children }: { page: PageKey; children: React.ReactNode }) {
+export function Chrome({ page, children }: { page: PageKey; children: React.ReactNode }) {
   const nav = PAGES.filter(([k]) => k !== "home");
   return (
     <div className="vb">

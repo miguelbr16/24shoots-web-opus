@@ -490,3 +490,63 @@
   .sh-top{position:static}
   .sh-tabs{display:flex}
 }
+
+/* =========================================================
+   TRABAJO · selección + showreels + portfolio bajo petición (on version B's chrome)
+   ========================================================= */
+.ws-intro .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:2rem;align-items:end}
+.ws-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:1.6rem}
+.ws-reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ws-reel{margin:0}
+.ws-reel-media{position:relative;display:block;border-radius:14px;overflow:hidden}
+.ws-reel-media .lab-loop{aspect-ratio:4/5}
+.ws-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:999px;background:rgba(14,13,12,.55);border:1px solid rgba(238,232,223,.6);color:var(--color-bone);font-size:1.2rem;padding-left:4px;backdrop-filter:blur(4px)}
+.ws-dur{position:absolute;left:.8rem;bottom:.8rem;font:500 11.5px/1 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;background:rgba(14,13,12,.72);border-radius:999px;padding:.45rem .7rem}
+.ws-reel figcaption{margin-top:.9rem}
+.ws-reel figcaption b{display:block;font-weight:600;font-variation-settings:"wdth" 66;text-transform:uppercase;font-size:1.8rem;line-height:1}
+.ws-reel figcaption span{display:block;margin-top:.35rem;color:var(--color-ash);font-size:.95rem}
+.ws-reel-m{display:none}
+.ws-cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4rem 14px}
+.ws-case{display:flex;flex-direction:column;color:var(--color-bone);text-decoration:none}
+.ws-case.main{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto auto auto 1fr;column-gap:2.4rem;align-items:start}
+.ws-case.main .ws-media{grid-row:1/-1}
+.ws-case.main .ws-tag{margin-top:0}
+.ws-media{display:grid;gap:8px;border-radius:14px;overflow:hidden}
+.ws-media.v .lab-loop{aspect-ratio:9/14}
+.ws-media.v.main{grid-template-columns:repeat(3,1fr)}
+.ws-media.v.main .lab-loop{aspect-ratio:9/16}
+.ws-media.h .lab-loop{aspect-ratio:9/14}
+.ws-tag{margin-top:.9rem;font:500 11.5px/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--color-rec)}
+.ws-cl{margin-top:.45rem;font-weight:600;font-variation-settings:"wdth" 66;text-transform:uppercase;font-size:1.7rem;line-height:.95}
+.ws-case.main .ws-cl{font-size:clamp(2.2rem,1.2rem + 2.4vw,3.6rem)}
+.ws-what{margin-top:.45rem;color:rgba(238,232,223,.8);max-width:36ch}
+.ws-go{margin-top:.7rem;font-size:.95rem;text-decoration:underline;text-underline-offset:5px}
+.ws-case:hover .ws-cl{color:var(--color-rec)}
+.ws-also{max-width:110rem}
+.ws-req{background:var(--color-rec);color:var(--color-ink)}
+.ws-req .h-c{font-size:clamp(2.6rem,1rem + 5vw,6rem);margin-top:1rem}
+.ws-req-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.ws-form{display:grid;gap:1.4rem;background:rgba(14,13,12,.06);border:1px solid rgba(14,13,12,.2);border-radius:20px;padding:1.6rem}
+.ws-form fieldset{border:0;padding:0;margin:0}
+.ws-form legend,.ws-f span{font:500 12px/1.4 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:#3a342e;margin-bottom:.7rem}
+.ws-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.ws-chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border:1px solid rgba(14,13,12,.35);border-radius:999px;cursor:pointer}
+.ws-chips input{position:absolute;opacity:0;width:1px;height:1px}
+.ws-chips label.on,.ws-chips label:has(input:checked){background:var(--color-ink);color:var(--color-bone);border-color:var(--color-ink)}
+.ws-chips label:has(input:focus-visible){outline:2px solid var(--color-ink);outline-offset:2px}
+.ws-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.ws-f{display:grid;gap:.3rem}
+.ws-f input{background:transparent;border:0;border-bottom:1px solid rgba(14,13,12,.45);padding:.6rem 0;font-size:1.1rem;color:var(--color-ink);font-family:inherit}
+.ws-f input:focus{outline:none;border-bottom-color:var(--color-ink);box-shadow:0 1px 0 var(--color-ink)}
+.ws-f em{font:500 12px/1.3 var(--font-mono);font-style:normal}
+.ws-form .lab-cta{justify-self:start}
+.ws-back{justify-self:start;background:none;border:1px solid rgba(14,13,12,.4);border-radius:999px;padding:.6rem 1.1rem}
+@media(max-width:900px){
+  .ws-intro .w,.ws-req-grid{grid-template-columns:1fr}
+  .ws-reel-grid{display:none}
+  .ws-reel-m{display:block;margin-inline:calc(-1*var(--gutter))}
+  .ws-cases{grid-template-columns:1fr 1fr;gap:2rem 12px}
+  .ws-case.main{grid-column:1/-1;display:flex;align-items:stretch}
+  .ws-case.main .ws-tag{margin-top:.9rem}
+  .ws-row{grid-template-columns:1fr}
+}
