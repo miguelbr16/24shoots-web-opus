@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { t } from "@/content/copy";
-import { byTerritory, contact, founder, founderHeadline, href, method, packList, PAGES, projects, sheet, territories, type PageKey, type Project } from "./data";
-import { Filter, LabForm, Loop, MenuToggle } from "./ui";
-import { ReelTabs, SelectionIndex } from "./cui";
+import { byTerritory, contact, founder, founderHeadline, href, method, packList, PAGES, projects, sheet, territories, type PageKey } from "./data";
+import { LabForm, Loop, MenuToggle } from "./ui";
+import { ReelTabs, SelectionIndex, WorkIndex } from "./cui";
 
 /**
  * VERSION C — "Sala de montaje" (Claude's proposal).
@@ -272,93 +272,42 @@ function Home() {
 }
 
 /* ---------------- Trabajo ---------------- */
-function Seq({ p, n }: { p: Project; n: number }) {
-  return (
-    <article className="c-seq">
-      <div className="grid">
-        {p.format === "vertical" ? (
-          <div className="film v">
-            <Loop poster={p.poster} src={p.loop} alt={`${p.client}: ${p.title}`} />
-            {p.stills.slice(0, 2).map((s) => (
-              <Loop key={s} poster={s} alt={`${p.client}, fotograma`} />
-            ))}
-          </div>
-        ) : (
-          <div className="scope">
-            <Loop poster={p.stills[3] ?? p.poster} src={p.loop} alt={`${p.client}: ${p.title}`} />
-            <span className="tcode">{tcode(n % 9)}</span>
-          </div>
-        )}
-        <div>
-          <p className="tc">
-            <b>{String(n + 1).padStart(2, "0")}</b> · {terrName(p.territory)}
-          </p>
-          <h2 className="cx" style={{ marginTop: ".6rem" }}>{p.client}</h2>
-          <h3>{p.title}</h3>
-          <div className="c-claq">
-            <div>
-              <small>Territorio</small>
-              <span>
-                {terrName(p.territory)}
-                {p.territoryPending && <P>Asignación pendiente</P>}
-              </span>
-            </div>
-            <div>
-              <small>Tipo</small>
-              <span>{p.kind}</span>
-            </div>
-            {p.role && (
-              <div>
-                <small>Trabajo</small>
-                <span>
-                  {p.role}
-                  {p.rolePending && <P>Pendiente de confirmar</P>}
-                </span>
-              </div>
-            )}
-            <div>
-              <small>Piezas</small>
-              <span>{p.pieces.join(" · ")}</span>
-            </div>
-            {p.when && (
-              <div>
-                <small>Fecha</small>
-                <span>{p.when}</span>
-              </div>
-            )}
-            {p.with && (
-              <div>
-                <small>Con</small>
-                <span>{p.with}</span>
-              </div>
-            )}
-          </div>
-          {p.summary && <p className="body" style={{ marginTop: "1rem", fontSize: "1rem" }}>{p.summary}</p>}
-        </div>
-      </div>
-    </article>
-  );
-}
-
 function Work() {
+  const rows = projects.map((p) => ({
+    slug: p.slug,
+    key: p.territory,
+    client: p.client,
+    title: p.title,
+    terr: terrName(p.territory),
+    kind: p.kind,
+    format: p.format,
+    poster: p.format === "vertical" ? p.poster : p.stills[3] ?? p.poster,
+    loop: p.loop,
+    stills: p.stills,
+    summary: p.summary,
+    facts: [
+      { k: "Territorio", v: terrName(p.territory), pending: p.territoryPending ? "Asignación pendiente" : undefined },
+      { k: "Tipo", v: p.kind },
+      ...(p.role ? [{ k: "Trabajo", v: p.role, pending: p.rolePending ? "Pendiente de confirmar" : undefined }] : []),
+      { k: "Piezas", v: p.pieces.join(" · ") },
+      ...(p.when ? [{ k: "Fecha", v: p.when }] : []),
+      ...(p.with ? [{ k: "Con", v: p.with }] : []),
+    ],
+  }));
   return (
     <>
-      <section>
+      <section style={{ paddingBottom: "2rem" }}>
         <div className="w">
           <p className="tc">
             <b>● REC</b> · selección de trabajo
           </p>
           <h1 className="cx" style={{ fontSize: "clamp(3.4rem,1rem + 8vw,10rem)", marginTop: "1rem" }}>Selección</h1>
-          <p className="body" style={{ marginTop: "1rem" }}>Marcas que contamos cada mes, una campaña inmobiliaria y eventos corporativos rodados para empresas e instituciones. En vertical lo que vive en redes; en panorámico, las películas. <P /></p>
+          <p className="body" style={{ marginTop: "1rem" }}>Marcas que contamos cada mes, una campaña inmobiliaria y eventos corporativos rodados para empresas e instituciones. Pasa por la lista y mira cada proyecto en el visor. <P /></p>
         </div>
       </section>
       <section style={{ paddingTop: 0 }}>
         <div className="w">
-          <Filter
-            className="c-filter"
-            tabs={[{ key: "all", label: "Todo" }, ...territories.map((x) => ({ key: x.key, label: x.name }))]}
-            items={projects.map((p, n) => ({ key: p.territory, node: <Seq p={p} n={n} /> }))}
-          />
+          <WorkIndex rows={rows} tabs={[{ key: "all", label: "Todo" }, ...territories.map((x) => ({ key: x.key, label: x.name }))]} />
         </div>
       </section>
       <Slate />
