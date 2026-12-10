@@ -5,15 +5,18 @@ import { LAB, PAGES, type PageKey } from "./data";
 import type { AShots } from "./a-shots";
 import { D_PAGES } from "./d-data";
 
-const hasD = (p: PageKey) => (D_PAGES as readonly string[]).includes(p);
+/** Pages each partial version covers (A, B and C cover all five). */
+const only: Partial<Record<V, readonly string[]>> = { d: D_PAGES, e: ["trabajo"] };
+const has = (v: V, p: PageKey) => !only[v] || only[v]!.includes(p);
 
-type V = "a" | "b" | "c" | "d";
+type V = "a" | "b" | "c" | "d" | "e";
 type D = "desk" | "mob";
 const VERS: { k: V; label: string; sub: string }[] = [
   { k: "a", label: "Antes", sub: "Capturas originales de la auditoría" },
   { k: "b", label: "Mi propuesta", sub: "B · prototipo navegable" },
   { k: "c", label: "Propuesta Claude", sub: "C · «Sala de montaje»" },
   { k: "d", label: "Alternativa D", sub: "D · solo Trabajo y Estudio" },
+  { k: "e", label: "Alternativa E", sub: "E · solo Trabajo" },
 ];
 const SIZE = { desk: { w: 1440, h: 900 }, mob: { w: 390, h: 844 } } as const;
 
@@ -29,7 +32,7 @@ const A_SETS: Record<PageKey, { key: keyof AShots; label?: string }[]> = {
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
   const p = (q.get("p") as PageKey) || "home";
-  const v = (q.get("v") || "abc").split("").filter((x): x is V => ["a", "b", "c", "d"].includes(x));
+  const v = (q.get("v") || "abc").split("").filter((x): x is V => ["a", "b", "c", "d", "e"].includes(x));
   const d = (q.get("d") as D) || "desk";
   return { p: PAGES.some(([k]) => k === p) ? p : "home", v: v.length ? v : (["a", "b", "c"] as V[]), d: d === "mob" ? "mob" : "desk" } as { p: PageKey; v: V[]; d: D };
 }
@@ -95,9 +98,9 @@ function Frame({ v, page, d, shots, fill = false }: { v: V; page: PageKey; d: D;
       <div className="sh-frame" style={{ width: dim.w || "100%", height: dim.h || 600 }}>
         {v === "a" ? (
           <AView shots={shots} page={page} d={d} />
-        ) : v === "d" && !hasD(page) ? (
+        ) : !has(v, page) ? (
           <div className="sh-none">
-            <p>La alternativa D solo existe para <b>Trabajo</b> y <b>Estudio</b>.</p>
+            <p>{v === "d" ? <>La alternativa D solo existe para <b>Trabajo</b> y <b>Estudio</b>.</> : <>La alternativa E solo existe para <b>Trabajo</b>.</>}</p>
           </div>
         ) : (
           dim.w > 0 && <iframe key={src + d} src={src} title={`${v.toUpperCase()} · ${page}`} style={{ width: d === "desk" ? dim.w / dim.s : w, height: dim.h / dim.s, transform: `scale(${dim.s})` }} />
@@ -124,7 +127,7 @@ export function Shell({ shots }: { shots: AShots }) {
     return () => window.removeEventListener("keydown", k);
   }, [full]);
   if (!st) return <div className="sh" />;
-  const toggle = (k: V) => setSt({ ...st, v: st.v.includes(k) ? (st.v.length > 1 ? st.v.filter((x) => x !== k) : st.v) : (["a", "b", "c", "d"] as V[]).filter((x) => x === k || st.v.includes(x)) });
+  const toggle = (k: V) => setSt({ ...st, v: st.v.includes(k) ? (st.v.length > 1 ? st.v.filter((x) => x !== k) : st.v) : (["a", "b", "c", "d", "e"] as V[]).filter((x) => x === k || st.v.includes(x)) });
   const shown = st.v;
   const cols = st.d === "desk" ? shown.length : shown.length;
   return (
@@ -176,7 +179,7 @@ export function Shell({ shots }: { shots: AShots }) {
         </div>
       </div>
       <Cols st={st} shots={shots} tab={tab} cols={cols} onFull={setFull} />
-      <p className="sh-note">A = capturas originales (Chromium, 10-12-2026) sin modificar; se desplazan dentro del marco. B, C y D son prototipos navegables (D solo cubre Trabajo y Estudio): los enlaces internos llevan a la misma versión. En «Pantalla completa», Esc cierra.</p>
+      <p className="sh-note">A = capturas originales (Chromium, 10-12-2026) sin modificar; se desplazan dentro del marco. B, C, D y E son prototipos navegables (D solo cubre Trabajo y Estudio; E, solo Trabajo): los enlaces internos llevan a la misma versión. En «Pantalla completa», Esc cierra.</p>
       {full && (
         <div style={{ position: "fixed", inset: 0, zIndex: 100, background: "#0b0a09", padding: "10px var(--gutter)" }} role="dialog" aria-label="Pantalla completa">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
@@ -220,7 +223,7 @@ function Cols({ st, shots, tab, cols, onFull }: { st: { p: PageKey; v: V[]; d: D
               <button type="button" onClick={() => onFull(k)} style={{ background: "none", border: 0, color: "inherit", cursor: "pointer", font: "500 11.5px/1 var(--font-mono)", textTransform: "uppercase", letterSpacing: ".04em", textDecoration: "underline" }}>
                 Pantalla completa
               </button>
-              {k !== "a" && (k !== "d" || hasD(st.p)) && (
+              {k !== "a" && has(k, st.p) && (
                 <a href={`${LAB}/${k}/${st.p}`} target="_blank" rel="noopener">
                   Abrir ↗
                 </a>

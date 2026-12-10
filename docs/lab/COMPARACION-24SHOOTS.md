@@ -245,3 +245,51 @@ Todo se cambia en `src/lab/compare/d-data.ts`:
 - `reel.general` → showreel final.
 - `reel.slots[campaigns].src` → selección de Campañas cuando haya material.
 - `steps[Preparar].missing` → sustituir por `media` con el guion o plan real.
+
+---
+
+## Alternativa E · Trabajo
+
+Ruta: `/lab/24shoots-comparison/e/trabajo`. En el comparador: `?p=trabajo&v=cde`. E solo cubre Trabajo; Estudio enlaza a D, y Servicios y Contacto enlazan a B. A, B, C y D no se han modificado.
+
+Usa la estructura propuesta por ChatGPT como evolución de C: apertura → índice de 5 proyectos con visor dinámico → showreel → «Hay más detrás de cámara» con solicitud de portfolio privado → «Hablemos de tu próximo proyecto». Todo el material es real; las imágenes generadas del boceto de ChatGPT no se usan.
+
+Archivos: `src/lab/compare/E.tsx`, `src/lab/compare/eui.tsx` (visor y showreel), `src/lab/compare/e-data.ts` (material, textos y lista de sustitución) y los estilos `.ve` / `.e-*` en `lab.css`.
+
+### Material real por proyecto
+
+Asociaciones comprobadas contra `src/views/Home.tsx` y `src/content/cases.ts`.
+
+| Proyecto | Composición del visor | Archivos | Acento (sacado de su metraje) |
+|---|---|---|---|
+| Oceans Social Club | tríptico | `home/oceans-reel.*`, `oceans-shelf.jpg`, `oceans-detail.jpg` | dorado |
+| Huhtamaki | cinemascope + 2 fotogramas | `huhtamaki-50/preview.*`, `stills/01, 05, 09` | azul |
+| Alex Navarro | pareja desplazada | `home/alex-2.jpg`, `home/alex-loop.*` | lila |
+| Aurum Capital Properties | torre vertical + fachada | `home/aurum-loop.*`, `home/aurum-2.jpg` | terracota |
+| Imperia SCM | película 16:9 + 2 fotogramas | `imperia-scm/preview.*`, `stills/04, 06, 08` | cian |
+
+### Otro material
+
+- Apertura: `gala-esport-manises/stills/07.jpg`.
+- Showreel: `/media/lab/reel-general.mp4`, con portada propia `reel-general-e.jpg` (fotograma de Premios Isabel Ferrer).
+- «Detrás de cámara»: `home/method-camera.jpg` (Imperia SCM).
+
+### Descartes
+
+- `home/aurum-1.jpg`: lleva texto quemado («mucho espacio»).
+- `imperia-scm/stills/03.jpg`: lleva un rótulo con nombre.
+
+### Datos de los proyectos
+
+- Los textos son los de la web actual.
+- No se muestran duraciones de showreel ni disciplinas inventadas.
+- Aurum no lleva etiqueta de territorio porque está pendiente de confirmar.
+- Solo Huhtamaki e Imperia enlazan a una ficha, porque son las que existen.
+
+### Pendiente
+
+- Showreel final.
+- Papel de 24SHOOTS en Oceans.
+- Territorio de Aurum.
+- Fichas de Oceans, Alex Navarro y Aurum.
+- Quién responde las peticiones de portfolio privado.
