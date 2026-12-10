@@ -6,7 +6,7 @@ import type { AShots } from "./a-shots";
 import { D_PAGES } from "./d-data";
 
 /** Pages each partial version covers (A, B and C cover all five). */
-const only: Partial<Record<V, readonly string[]>> = { d: D_PAGES, e: ["trabajo"] };
+const only: Partial<Record<V, readonly string[]>> = { d: D_PAGES, e: ["trabajo", "estudio"] };
 const has = (v: V, p: PageKey) => !only[v] || only[v]!.includes(p);
 
 type V = "a" | "b" | "c" | "d" | "e";
@@ -16,7 +16,7 @@ const VERS: { k: V; label: string; sub: string }[] = [
   { k: "b", label: "Mi propuesta", sub: "B · prototipo navegable" },
   { k: "c", label: "Propuesta Claude", sub: "C · «Sala de montaje»" },
   { k: "d", label: "Alternativa D", sub: "D · solo Trabajo y Estudio" },
-  { k: "e", label: "Alternativa E", sub: "E · solo Trabajo" },
+  { k: "e", label: "Alternativa E", sub: "E · Trabajo y Estudio" },
 ];
 const SIZE = { desk: { w: 1440, h: 900 }, mob: { w: 390, h: 844 } } as const;
 
@@ -100,7 +100,7 @@ function Frame({ v, page, d, shots, fill = false }: { v: V; page: PageKey; d: D;
           <AView shots={shots} page={page} d={d} />
         ) : !has(v, page) ? (
           <div className="sh-none">
-            <p>{v === "d" ? <>La alternativa D solo existe para <b>Trabajo</b> y <b>Estudio</b>.</> : <>La alternativa E solo existe para <b>Trabajo</b>.</>}</p>
+            <p>La alternativa {v.toUpperCase()} solo existe para <b>Trabajo</b> y <b>Estudio</b>.</p>
           </div>
         ) : (
           dim.w > 0 && <iframe key={src + d} src={src} title={`${v.toUpperCase()} · ${page}`} style={{ width: d === "desk" ? dim.w / dim.s : w, height: dim.h / dim.s, transform: `scale(${dim.s})` }} />
@@ -179,7 +179,7 @@ export function Shell({ shots }: { shots: AShots }) {
         </div>
       </div>
       <Cols st={st} shots={shots} tab={tab} cols={cols} onFull={setFull} />
-      <p className="sh-note">A = capturas originales (Chromium, 10-12-2026) sin modificar; se desplazan dentro del marco. B, C, D y E son prototipos navegables (D solo cubre Trabajo y Estudio; E, solo Trabajo): los enlaces internos llevan a la misma versión. En «Pantalla completa», Esc cierra.</p>
+      <p className="sh-note">A = capturas originales (Chromium, 10-12-2026) sin modificar; se desplazan dentro del marco. B, C, D y E son prototipos navegables (D y E solo cubren Trabajo y Estudio): los enlaces internos llevan a la misma versión. En «Pantalla completa», Esc cierra.</p>
       {full && (
         <div style={{ position: "fixed", inset: 0, zIndex: 100, background: "#0b0a09", padding: "10px var(--gutter)" }} role="dialog" aria-label="Pantalla completa">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>

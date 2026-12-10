@@ -248,48 +248,75 @@ Todo se cambia en `src/lab/compare/d-data.ts`:
 
 ---
 
-## Alternativa E · Trabajo
+## Alternativa E · Trabajo y Estudio
 
-Ruta: `/lab/24shoots-comparison/e/trabajo`. En el comparador: `?p=trabajo&v=cde`. E solo cubre Trabajo; Estudio enlaza a D, y Servicios y Contacto enlazan a B. A, B, C y D no se han modificado.
+Rutas: `/lab/24shoots-comparison/e/trabajo` y `/e/estudio`. En el comparador: `?p=trabajo&v=cde` y `?p=estudio&v=cde`. Servicios y Contacto enlazan a B. A, B, C y D no se han modificado.
 
-Usa la estructura propuesta por ChatGPT como evolución de C: apertura → índice de 5 proyectos con visor dinámico → showreel → «Hay más detrás de cámara» con solicitud de portfolio privado → «Hablemos de tu próximo proyecto». Todo el material es real; las imágenes generadas del boceto de ChatGPT no se usan.
+Archivos: `src/lab/compare/E.tsx`, `src/lab/compare/eui.tsx` (visor y showreel), `src/lab/compare/e-data.ts` (material, textos, fuentes y lista de sustitución) y los estilos `.ve` / `.e-*` en `lab.css`.
 
-Archivos: `src/lab/compare/E.tsx`, `src/lab/compare/eui.tsx` (visor y showreel), `src/lab/compare/e-data.ts` (material, textos y lista de sustitución) y los estilos `.ve` / `.e-*` en `lab.css`.
+### Trabajo
 
-### Material real por proyecto
+Estructura de ChatGPT como evolución de C: apertura → índice de 5 proyectos con visor → showreel provisional → «Hay más detrás de cámara» con solicitud de portfolio privado → «Hablemos de tu próximo proyecto». Todo el material es real; las imágenes generadas del boceto de Trabajo no se usan.
 
-Asociaciones comprobadas contra `src/views/Home.tsx` y `src/content/cases.ts`.
+**Revisión final (visibilidad, showreel, textos, portfolio):**
 
-| Proyecto | Composición del visor | Archivos | Acento (sacado de su metraje) |
-|---|---|---|---|
-| Oceans Social Club | tríptico | `home/oceans-reel.*`, `oceans-shelf.jpg`, `oceans-detail.jpg` | dorado |
-| Huhtamaki | cinemascope + 2 fotogramas | `huhtamaki-50/preview.*`, `stills/01, 05, 09` | azul |
-| Alex Navarro | pareja desplazada | `home/alex-2.jpg`, `home/alex-loop.*` | lila |
-| Aurum Capital Properties | torre vertical + fachada | `home/aurum-loop.*`, `home/aurum-2.jpg` | terracota |
-| Imperia SCM | película 16:9 + 2 fotogramas | `imperia-scm/preview.*`, `stills/04, 06, 08` | cian |
+1. **Cinco proyectos visibles sin interactuar.** El índice muestra una miniatura real de cada proyecto, una cabecera «5 proyectos · Elige uno para verlo» y la flecha «Siguiente» nombra el proyecto que viene. La apertura enlaza «Ver los 5 proyectos». En móvil, el índice es una tira horizontal con las 5 miniaturas; el activo siempre queda visible. Se cambia de proyecto con clic, al pasar el ratón o con el teclado. Longitud: 3,7 pantallas en escritorio, 4,4 en móvil.
+2. **Showreel provisional.** Antetítulo «Showreel · montaje provisional», sello sobre el vídeo «Provisional · no es el showreel oficial», botón «Ver montaje provisional» y nota interna «Sustituir por el showreel definitivo». El vídeo solo carga al pulsar.
+3. **Textos y etiquetas con fuente.** Cada proyecto muestra «Fuente: …» (textos de `src/content/story.ts` o ficha de `src/content/cases.ts`). Retirado respecto a la primera versión de E:
+   - etiqueta «Brand Content» en Oceans y Alex (era una inferencia: la web actual no asigna territorios);
+   - la duración «3:15» de Alex (sin fuente);
+   - títulos propios del laboratorio (se usan los de la web actual).
+   Solo llevan etiqueta Huhtamaki («Evento corporativo») e Imperia («Congreso corporativo»), que es la que figura en su ficha. Oceans lleva nota «Alcance del trabajo pendiente de confirmar · sin ficha publicada»; Alex y Aurum, «Sin ficha publicada».
+4. **Portfolio privado.** El botón abre un formulario (email + mensaje opcional) que valida y confirma, pero **no envía nada**. Falta decidir:
+   - quién recibe las solicitudes (¿info@24shoots.es? ¿otra bandeja?) y por qué vía técnica (Resend pendiente de clave);
+   - quién responde y en qué plazo, y si el mensaje de confirmación promete ese plazo;
+   - qué se envía: PDF, enlace privado, Vimeo con contraseña…; y si caduca;
+   - si se pide sector, empresa o tipo de proyecto para filtrar;
+   - aviso de privacidad (RGPD): finalidad, conservación y casilla de aceptación;
+   - protección contra spam (honeypot o similar).
 
-### Otro material
+| Proyecto | Composición | Archivos | Acento | Fuente del texto |
+|---|---|---|---|---|
+| Oceans Social Club | tríptico | `home/oceans-reel.*`, `oceans-shelf.jpg`, `oceans-detail.jpg` | dorado | `story.ts` |
+| Huhtamaki | cinemascope + 2 fotogramas | `huhtamaki-50/preview.*`, `stills/01, 05, 09` | azul | `cases.ts` |
+| Alex Navarro | pareja desplazada | `home/alex-2.jpg`, `home/alex-loop.*` | lila | `story.ts` |
+| Aurum Capital Properties | torre vertical + fachada | `home/aurum-loop.*`, `home/aurum-2.jpg` | terracota | `story.ts` |
+| Imperia SCM | película 16:9 + 2 fotogramas | `imperia-scm/preview.*`, `stills/04, 06, 08` | cian | `cases.ts` |
 
-- Apertura: `gala-esport-manises/stills/07.jpg`.
-- Showreel: `/media/lab/reel-general.mp4`, con portada propia `reel-general-e.jpg` (fotograma de Premios Isabel Ferrer).
-- «Detrás de cámara»: `home/method-camera.jpg` (Imperia SCM).
+Otro material: apertura `gala-esport-manises/stills/07.jpg`; showreel `/media/lab/reel-general.mp4` con portada `reel-general-e.jpg` (Premios Isabel Ferrer); detrás de cámara `home/method-camera.jpg` (Imperia SCM).
 
-### Descartes
+Descartes: `home/aurum-1.jpg` (texto quemado «mucho espacio») e `imperia-scm/stills/03.jpg` (rótulo con nombre).
 
-- `home/aurum-1.jpg`: lleva texto quemado («mucho espacio»).
-- `imperia-scm/stills/03.jpg`: lleva un rótulo con nombre.
+### Estudio
 
-### Datos de los proyectos
+Estructura de ChatGPT: Estudio → Cómo trabajamos (Pensar → Preparar → Grabar → Entregar) → Dirección (Javier Renovell, Fundador) → Equipo y rodajes → «¿Tienes un proyecto en mente?».
 
-- Los textos son los de la web actual.
-- No se muestran duraciones de showreel ni disciplinas inventadas.
-- Aurum no lleva etiqueta de territorio porque está pendiente de confirmar.
-- Solo Huhtamaki e Imperia enlazan a una ficha, porque son las que existen.
+- **Hero con material real**: fotograma de Imperia SCM (`imperia-scm/stills/02.jpg`). La imagen generada de ChatGPT (persona con sudadera 24SHOOTS) no se usa.
+- **Imágenes de referencia generadas (por decisión tuya, para ver el efecto)**: recortadas del boceto de ChatGPT en `public/media/lab/ref/`. Todas llevan la etiqueta «Imagen de referencia · generada · sustituir». Son de baja resolución y **no pueden publicarse**.
+- **Retrato**: `ref-javier.jpg` lleva la etiqueta «Retrato de referencia generado · no es Javier Renovell · sustituir por foto real». Junto al nombre solo figura «Fundador», sin biografía.
+- **Textos**: Pensar, Preparar y Grabar usan los textos del método de la web actual. Entregar y el texto de Equipo y rodajes son propuesta, marcados «pendiente de aprobación».
+- **Color**: antetítulos interiores en gris; el naranja queda para el CTA y las marcas internas.
 
-### Pendiente
+| Imagen de referencia | Sustituir por |
+|---|---|
+| `ref/ref-pensar.jpg` | reunión o briefing real |
+| `ref/ref-preparar.jpg` | guion o plan de rodaje real (escaneado o captura) |
+| `ref/ref-grabar.jpg` | foto de rodaje real del equipo |
+| `ref/ref-entregar.jpg` | captura de montaje o entrega real |
+| `ref/ref-javier.jpg` | foto real de Javier Renovell |
+| `ref/ref-equipo-1..3.jpg` | making-of real del equipo |
 
-- Showreel final.
-- Papel de 24SHOOTS en Oceans.
+### Pendiente (E)
+
+- Showreel definitivo.
+- Alcance de 24SHOOTS en Oceans.
 - Territorio de Aurum.
 - Fichas de Oceans, Alex Navarro y Aurum.
-- Quién responde las peticiones de portfolio privado.
+- Decisiones del portfolio privado (lista de arriba).
+- Fotos reales: 4 pasos, Javier y making-of.
+- Aprobación de los textos de Entregar y Equipo y rodajes.
+
+### Notas técnicas
+
+- E usa `<div class="e-main">` porque el layout del sitio ya tiene `<main id="main">`. B, C y D anidan un segundo `<main>`; no se ha tocado para no modificarlas.
+- El test antiguo «c: filtro de trabajo (9 → 1)» ha quedado obsoleto: C Trabajo ya no tiene filtro.
