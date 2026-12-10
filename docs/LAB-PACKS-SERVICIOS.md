@@ -1,0 +1,27 @@
+# Lab · Packs y Servicios (propuesta 2, híbrida)
+
+Rutas (solo laboratorio, `noindex`): `/lab/packs` y `/lab/servicios`.
+Las versiones anteriores no se han tocado: **original** (producción, commit `df8f97d`) y **propuesta 1** (commit `45eee8f`, rutas `/packs` y `/servicios`).
+
+## Contenido real usado
+- Packs: solo Completo, Audiovisual y Community Management, con `forWhom` y la matriz de `src/content/packs.ts`. Sin precios.
+- Servicios: solo Eventos corporativos, Contenido de marca y Campañas, con `line` y los 3 primeros `deliverables` de `src/content/services.ts`.
+- Fotos reales: Oceans (`line-brand.jpg`), Aurum (`aurum-1.jpg`), Physem (`physem-2.jpg`), montaje real de la home (`hero-wide.jpg`), `method-camera.jpg`, still de Premios Isabel Ferrer (`stills/03.jpg`).
+
+## Imágenes pendientes
+| Dónde | Estado |
+|---|---|
+| Servicios · Campañas | **IMAGEN PENDIENTE**: no hay material de campaña publicado. |
+| Packs · foto de cada tarjeta | Son proyectos reales, pero qué proyecto representa qué pack **no está confirmado** (se muestra el nombre del proyecto como crédito). |
+
+## Textos pendientes de aprobación (marcados en pantalla)
+- Packs: entradilla del hero, nota sobre fotos, frase puente a Servicios, título del cierre «¿Hablamos de tu pack?».
+- Servicios: entradilla del hero, frase puente a Packs, título del cierre «¿Qué necesitas contar?».
+- Los textos de cada área vienen de `services.ts`, que ya figuraba como pendiente de revisión por 24SHOOTS.
+- Nota: «Informe mensual» aparece ✓ en Completo; en `packs.ts` consta como sin confirmar.
+- Los textos nuevos solo existen en español; en inglés se muestra el mismo texto.
+
+## Decisiones de diseño
+- Packs: tres tarjetas del mismo tamaño y peso (sin insignia «todo en uno»). La parte inferior de cada tarjeta es su columna de la comparativa: no hay tarjetas y tabla por separado. Móvil: carrusel táctil con flechas y puntos.
+- Servicios: tres composiciones distintas (foto a sangre / foto junto al texto / texto con marco de imagen pendiente). Móvil: tres bloques apilados, cada uno con su composición.
+- Fondos alternados: hero oscuro → crema → oscuro. Colores de marca `#e8833a` y `#eee8df`.
