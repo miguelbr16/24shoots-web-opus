@@ -287,6 +287,17 @@ Otro material: apertura `gala-esport-manises/stills/07.jpg`; showreel `/media/la
 
 Descartes: `home/aurum-1.jpg` (texto quemado «mucho espacio») e `imperia-scm/stills/03.jpg` (rótulo con nombre).
 
+**Móvil propio (boceto móvil de ChatGPT).** El móvil ya no repite el escritorio; el escritorio no cambia.
+- Apertura más corta y sin «Ver los 5 proyectos»: los proyectos aparecen enseguida.
+- Índice en fichas «01 Oceans · 02 Huhtamaki · 03 Alex · 04 Aurum · 05 Imperia»: las cinco caben en una fila de 390 px. Los nombres cortos están en `short` (`e-data.ts`).
+- Flechas sobre las imágenes y cambio de proyecto deslizando el dedo.
+- «Ver proyecto» como botón con borde, solo en las dos fichas que existen.
+- Showreel en fila (texto + miniatura con sello «Provisional»).
+- «Detrás de cámara» sin imagen, con botón de borde.
+- Cierre con título y botón en una fila.
+- Longitud: 2,4 pantallas (antes 4,4).
+- Del boceto no se usan los textos inventados de Oceans («Reels del interior», «Fotografía de espacio y detalle») ni el título «24SHOOTS REEL».
+
 ### Estudio
 
 Estructura de ChatGPT: Estudio → Cómo trabajamos (Pensar → Preparar → Grabar → Entregar) → Dirección (Javier Renovell, Fundador) → Equipo y rodajes → «¿Tienes un proyecto en mente?».

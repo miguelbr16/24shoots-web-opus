@@ -31,6 +31,7 @@ export function Viewer({ projects }: { projects: EProject[] }) {
   const go = (d: number) => setI((x) => (x + d + n) % n);
   const next = projects[(i + 1) % n];
   const idx = useRef<HTMLOListElement>(null);
+  const touch = useRef<number | null>(null);
   // Mobile: the index is a horizontal strip; keep the active project visible without moving the page.
   useEffect(() => {
     const ol = idx.current;
@@ -56,17 +57,32 @@ export function Viewer({ projects }: { projects: EProject[] }) {
                 <img src={x.thumb} alt="" loading="lazy" />
                 <span className="e-ix-n">{pad(k + 1)}</span>
                 <span className="e-ix-c">{x.client}</span>
+                <span className="e-ix-s">{x.short}</span>
               </button>
             </li>
           ))}
         </ol>
       </div>
-      <div className="e-stage" aria-live="polite">
+      <div
+        className="e-stage"
+        aria-live="polite"
+        onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          const x0 = touch.current;
+          touch.current = null;
+          if (x0 == null) return;
+          const dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+        }}
+      >
         <div key={p.slug} className={`e-comp e-${p.layout}`}>
           {p.media.map((m, k) => (
             <M key={k} m={m} />
           ))}
         </div>
+        {/* Mobile only: arrows over the images, as in the mobile mockup */}
+        <button type="button" className="e-ov e-ov-prev" onClick={() => go(-1)} aria-label="Proyecto anterior">←</button>
+        <button type="button" className="e-ov e-ov-next" onClick={() => go(1)} aria-label={`Proyecto siguiente: ${next.client}`}>→</button>
       </div>
       <div className="e-info">
         <p className="e-count">
@@ -126,7 +142,12 @@ export function Showreel({ poster, mp4, label, badge }: { poster: string; mp4: s
           </span>
         </button>
       )}
-      {badge && <span className="e-badge">{badge}</span>}
+      {badge && (
+        <span className="e-badge">
+          <span className="e-badge-l">{badge}</span>
+          <span className="e-badge-s">Provisional</span>
+        </span>
+      )}
     </div>
   );
 }

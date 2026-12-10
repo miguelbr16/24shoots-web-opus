@@ -27,6 +27,8 @@ export type EMedia =
 export type EProject = {
   slug: string;
   client: string;
+  /** Short name for the mobile chip index. */
+  short: string;
   /** Kicker as published: event type (cases.ts) or the live site's kicker (story.ts). */
   kicker: string;
   title: string;
@@ -59,6 +61,7 @@ export const projects: EProject[] = [
   {
     slug: "oceans",
     client: "Oceans Social Club",
+    short: "Oceans",
     kicker: oc.kicker.replace("Oceans Social Club · ", ""),
     title: oc.title,
     tags: [],
@@ -77,6 +80,7 @@ export const projects: EProject[] = [
   {
     slug: "huhtamaki-50",
     client: "Huhtamaki",
+    short: "Huhtamaki",
     kicker: hu.kind.es,
     title: hu.title.es,
     tags: [hu.kind.es],
@@ -95,6 +99,7 @@ export const projects: EProject[] = [
   {
     slug: "alex-navarro",
     client: "Alex Navarro",
+    short: "Alex",
     kicker: "This is my story",
     title: al.title,
     tags: [],
@@ -112,6 +117,7 @@ export const projects: EProject[] = [
   {
     slug: "aurum",
     client: "Aurum Capital Properties",
+    short: "Aurum",
     kicker: "Inmobiliaria",
     title: au.title,
     tags: [],
@@ -129,6 +135,7 @@ export const projects: EProject[] = [
   {
     slug: "imperia-scm",
     client: "Imperia SCM",
+    short: "Imperia",
     kicker: im.kind.es,
     title: im.title.es,
     tags: [im.kind.es],
