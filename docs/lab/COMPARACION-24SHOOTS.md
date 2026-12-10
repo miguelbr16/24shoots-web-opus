@@ -1,0 +1,185 @@
+# 24SHOOTS — Laboratorio de comparación: A (antes) · B (tu propuesta) · C (propuesta Claude)
+
+Rama: `claude/lab-comparison`. Ruta: `/lab/24shoots-comparison`. Fecha: 10-12-2026.
+Es un laboratorio aislado: no cambia ninguna página de la web, no se ha desplegado en ningún sitio y no indexa (noindex).
+
+## Cómo abrirlo
+
+```bash
+git checkout claude/lab-comparison
+npm ci
+npm run build && npm start
+# abre http://localhost:3000/lab/24shoots-comparison
+```
+
+- **Selector de página:** Home, Trabajo, Servicios, Estudio y Contacto.
+- **Selector de versiones:** A, B y C; se pueden activar o desactivar para comparar dos o tres a la vez.
+- **Selector de dispositivo:** escritorio 1440 o móvil 390.
+- **Lado a lado:** en pantallas anchas se ven las versiones elegidas lado a lado. En un móvil, una cada vez, con pestañas.
+- **Pantalla completa** (Esc cierra) y **Abrir ↗:** abren la versión B o C en una pestaña.
+- **La URL guarda el estado.** Por ejemplo, `?p=trabajo&v=bc&d=mob` abre Trabajo con B y C en móvil. Al cambiar de página se mantienen las versiones elegidas.
+- **A** son las capturas originales de la auditoría, sin modificar: se desplazan dentro del marco. En Servicios, A muestra la lista y una página de servicio.
+- **B y C** son prototipos navegables. Sus enlaces internos llevan a la misma versión. Funcionan:
+  - el filtro de Trabajo;
+  - los carruseles;
+  - los menús móviles;
+  - el formulario, con validación y una confirmación de prototipo; no envía nada;
+  - el índice con visor y las pestañas de Servicios de C.
+- **Archivos:**
+  - Prototipos: `src/lab/compare/`.
+  - Rutas: `src/app/[locale]/lab/24shoots-comparison/`.
+  - Capturas de A: `public/lab/compare/a/`.
+
+## Posicionamiento aplicado en B y C
+
+- Identificación: «Estudio creativo de contenido y comunicación visual para marcas».
+- Tres territorios: **Brand Content**, **Campañas** y **Eventos corporativos**.
+- La web actual (A) usa en la Home 4 líneas: Marcas y redes, Negocios, Personas y documental, Eventos. B y C las sustituyen por los 3 territorios.
+  - Oceans, Physem y Alex Navarro → Brand Content.
+  - Aurum → Campañas. **Asignación pendiente de confirmar.**
+
+---
+
+## B — Tu propuesta: decisiones
+
+Una evolución de la web actual que conserva su estructura y personalidad.
+
+| Página | Qué hace B |
+|---|---|
+| **Home** | Mantiene el montaje en vídeo de fondo. Encima:<br>• etiqueta con el posicionamiento;<br>• «Tu marca ya tiene algo que contar»;<br>• línea de oferta;<br>• «Hablemos» y «Ver trabajo»;<br>• barra con los 3 territorios.<br>Debajo:<br>• «Trabajo seleccionado» en mosaico: Oceans en vertical, Huhtamaki en panorámico y Aurum, Physem y Alex. En móvil es un carrusel con margen, contador y puntos;<br>• los 3 territorios con imagen real;<br>• el método en 4 pasos sobre papel crema, con texto legible y sin ilustraciones diminutas;<br>• los clientes;<br>• el cierre naranja. |
+| **Trabajo** | Introducción directa y filtro por territorio con contador. Cada proyecto se compone según su formato:<br>• vertical: tríptico de vídeo y dos fotos;<br>• evento: panorámico.<br>Cada ficha lleva territorio, tipo, trabajo realizado (solo si está documentado; si no, marcado como pendiente), piezas, fecha y con quién. |
+| **Servicios** | Los 3 territorios en una sola página, con un submenú fijo. Cada territorio lleva:<br>• una tira de 3 imágenes reales;<br>• qué problema resuelve, qué hacemos y qué te llevas (textos actuales de la web);<br>• sus proyectos;<br>• «Hablemos» y, en Brand Content, los packs.<br>Al final van los packs mensuales. |
+| **Estudio** | Posicionamiento y bloque del fundador:<br>• foto marcada como **ASSET PENDIENTE**;<br>• nombre y cargo;<br>• su titular de LinkedIn, atribuido como tal.<br>Después, el método de 4 pasos, los oficios, la nota de agencias, los clientes y el cierre. |
+| **Contacto** | Dos columnas:<br>• contacto directo: WhatsApp, email e Instagram;<br>• formulario corto: territorio, nombre, email, empresa y mensaje. La pregunta de pack aparece **solo si eliges Brand Content**. |
+| **Global** | En móvil, la burbuja de WhatsApp se sustituye por una **barra inferior fija** con «Hablemos» y WhatsApp. La página reserva su altura (comprobado: 74 px de espacio para una barra de 72 px), así que no tapa contenido. |
+
+## C — Propuesta Claude: «Sala de montaje»
+
+**Idea:** la web se comporta como el material de trabajo de un estudio audiovisual: tira de película, hoja de contactos, claqueta, línea de tiempo y créditos.
+
+**Por qué:**
+- Es un universo propio de 24SHOOTS (rodar y montar) que ninguna agencia de marketing puede copiar.
+- Convierte la identidad oscura y cinematográfica en estructura, no en decoración.
+- Cada recurso tiene una función:
+  - la tira de película presenta los 3 territorios;
+  - la hoja de contactos prueba la capacidad de producción;
+  - la claqueta ordena los datos de cada proyecto;
+  - la línea de tiempo cuenta el método;
+  - los créditos muestran los clientes.
+
+| Página | Qué hace C |
+|---|---|
+| **Home** | Primera pantalla partida:<br>• a la izquierda, el posicionamiento como titular («Contenido y comunicación visual para marcas.»), la oferta y los CTA;<br>• a la derecha, una tira de película con los 3 territorios, cada uno con su vídeo real y su enlace.<br>Justo después va «Selección», un índice de proyectos con visor grande: al pasar por una fila, el visor muestra ese trabajo. En móvil, cada fila lleva miniatura.<br>Después:<br>• hoja de contactos sobre papel con 12 fotogramas reales de Huhtamaki: «Un rodaje, muchas piezas»;<br>• territorios como «bobinas A, B y C»;<br>• método como línea de tiempo con timecode;<br>• clientes como créditos;<br>• cierre con una claqueta. |
+| **Trabajo** | «Selección» con filtro tipo selector de bobina. Cada proyecto es una secuencia:<br>• los verticales, en tira de película;<br>• las películas de evento, en formato cinemascope 2.39:1 con timecode.<br>Los datos van en una claqueta, solo con lo documentado. |
+| **Servicios** | «Tres bobinas»: pestañas para ver un territorio cada vez, más corto y enfocado. Se puede enlazar directo a una (`#events`). Cada bobina tiene:<br>• tira de 3 imágenes;<br>• «hoja de rodaje» con el problema, lo que hacemos, lo que te llevas, oficios y proyectos.<br>Los packs van en una tabla sobre papel. |
+| **Estudio** | Empieza por la persona:<br>• retrato marcado como **ASSET PENDIENTE**;<br>• Javier Renovell y su cargo;<br>• «Así se presenta en LinkedIn».<br>El método va como hoja de rodaje: paso, qué hacemos y qué recibes; esta columna está marcada como propuesta. Después, los oficios como lista de equipo y los clientes como créditos. |
+| **Contacto** | «Rellena la claqueta»: el formulario corto vive dentro de una claqueta. Al lado, líneas directas grandes: WhatsApp, email e Instagram. |
+| **Global** | Sin elementos flotantes: WhatsApp y «Hablemos» van **en la cabecera** en todos los tamaños. El naranja se reserva para REC, el corte y la acción. |
+
+---
+
+## Diferencias concretas entre B y C
+
+| Tema | B · Tu propuesta | C · Propuesta Claude |
+|---|---|---|
+| Primer impacto | Vídeo a pantalla completa con texto encima: emoción primero | Titular de posicionamiento y tira con los 3 territorios: claridad primero, con el vídeo en la tira |
+| Qué se entiende en 3 segundos | Que es un estudio audiovisual; la oferta llega en la línea siguiente | Qué hace, para quién y en qué 3 territorios, sin hacer scroll |
+| Portfolio en la Home | Mosaico de 5 piezas (visual, tipo galería) | Índice tipo programa con visor (editorial, escalable a más proyectos) |
+| Prueba de producción | Implícita en las imágenes | Explícita: hoja de contactos de un solo rodaje |
+| Servicios | Página larga con los 3 territorios visibles (bueno para leer de corrido y para buscadores) | Pestañas: un territorio cada vez, página más corta |
+| Método | Bloque crema con 4 columnas (continuista) | Línea de tiempo con timecode; vertical en móvil |
+| Estudio | Fundador como bloque intermedio | Fundador como apertura de la página |
+| Contacto en móvil | Barra fija inferior (siempre a mano para el pulgar) | En la cabecera (nunca tapa nada) |
+| Ritmo visual | Negro continuo con un bloque crema | Alterna negro y papel (hoja de contactos, packs) |
+| Riesgo | Más continuista: puede no diferenciarse lo suficiente de la web actual | Más conceptual: hay que mantener la metáfora con disciplina para que no se vuelva un disfraz |
+
+**Longitud** (pantallas de scroll; A son las capturas de la auditoría):
+
+| Página | A escritorio | B escritorio | C escritorio | A móvil | B móvil | C móvil |
+|---|---|---|---|---|---|---|
+| Home | 13,3 | 5,3 | 5,8 | 10,6 | 5,1 | 7,7 |
+| Trabajo* | 4,4 | 6,6 | 7,0 | 6,6 | 9,5 | 10,5 |
+| Servicios | 1,8 + 3,2 por servicio | 5,5 (los 3 territorios) | 3,4 | 1,9 + 4,1 por servicio | 8,0 | 4,5 |
+| Estudio | 3,9 | 4,0 | 3,8 | 3,8 | 4,5 | 5,5 |
+| Contacto | 1,5 | 1,1 | 1,6 | 2,6 | 2,2 | 2,4 |
+
+\*Trabajo crece en B y C porque pasa de 5 a 9 proyectos.
+
+---
+
+## Assets reales utilizados
+
+| Asset | Origen | Dónde |
+|---|---|---|
+| Montaje de apertura (`hero-wide`, `hero-tall`) | Cortes de trabajos reales (`scripts/media/home.mjs`) | B Home |
+| Oceans: reel del interior y fotos (estantería, detalle, rótulo) | Instagram de Oceans (permiso confirmado por 24SHOOTS) | B y C |
+| Physem: reel «Off Season» y 2 fotos | Instagram de Physem | B y C |
+| Aurum: loop con dron y 2 fotogramas | `archive/media/instagram/ig-reel-9` | B y C |
+| Alex Navarro: loop y 2 fotogramas | `archive/media/instagram/ig-reel-4` | B y C |
+| 5 películas de evento: portadas, fotogramas y previews | `public/media/<caso>/` | B y C |
+| Hoja de contactos de Huhtamaki (12 fotogramas) | `public/media/huhtamaki-50/sheet` | C Home |
+| Textos de servicios (problema, enfoque, entregables, oficios), packs, nota de agencias, método | `src/content/` (web actual) | B y C |
+| Titular de LinkedIn de Javier Renovell | Perfil público de LinkedIn | B y C Estudio, atribuido como tal |
+
+**No hay** imágenes generadas, de stock, métricas ni testimonios.
+
+## Assets y datos pendientes
+
+- **Foto real de Javier Renovell**, rodando o con un cliente. Hoy sale como ASSET PENDIENTE.
+- **Fotos del equipo** y de rodaje (making-of).
+- **Originales sin compresión** de Oceans, Physem, Aurum y Alex Navarro. Lo actual viene de Instagram.
+- **Más casos de Campañas.** Solo está Aurum, y su asignación a Campañas está pendiente de confirmar.
+- **Confirmar el trabajo realizado en Oceans** («Estrategia y contenido mensual»; está marcado como pendiente).
+- **Permisos de nombre e imagen** de todos los clientes (punto ya abierto).
+- **Aprobación de los textos nuevos**, todos marcados «Texto propuesto · pendiente de aprobación».
+- **Fichas de caso** para los 4 proyectos de marca: en el laboratorio solo están en el índice.
+
+---
+
+## Problemas de la auditoría: resueltos y pendientes
+
+| Hallazgo | B | C |
+|---|---|---|
+| F2 Home y Servicios con ofertas distintas | ✅ 3 territorios en todas las páginas | ✅ igual |
+| F3 Trabajo solo con eventos | ✅ 9 proyectos y filtro | ✅ 9 proyectos y filtro |
+| F4 Estudio con el método antiguo y sin persona | ✅ método de 4 pasos y fundador (foto pendiente) | ✅ fundador como apertura; método como hoja de rodaje |
+| F5 Carrusel pegado al borde | ✅ margen de 16 px (medido), contador y puntos | ✅ sin carrusel: lista con miniaturas |
+| F6 WhatsApp tapa texto | ✅ barra inferior con espacio reservado | ✅ en la cabecera; sin flotantes |
+| F7 Ilustraciones del método ilegibles | ✅ solo texto legible | ✅ línea de tiempo legible |
+| F8 La primera pantalla no dice qué es | ✅ etiqueta, oferta y CTA | ✅ titular de posicionamiento y territorios |
+| F9 Servicios sin imágenes | ✅ tira de imágenes y proyectos | ✅ tira de imágenes y proyectos |
+| F10 Formulario mal clasificado | ✅ por territorio; pack solo en Brand Content | ✅ igual |
+| F11 Pie con posicionamiento antiguo | ✅ | ✅ |
+| F12 Home larga | ✅ de 13,3 a 5,3 pantallas | ✅ de 13,3 a 5,8 pantallas |
+| F13 Logo recortado | ✅ se evita el recorte | ✅ igual |
+| F15 Etiquetas muy pequeñas | ⚠️ 12 px en los rótulos; 10,5–11 px en las marcas «pendiente» y las etiquetas sobre imagen | ⚠️ 11–12 px en timecodes y metadatos (decorativos, pero revisar) |
+
+**Siguen pendientes** (fuera del laboratorio):
+- **F1:** las películas no se reproducen; hay que activar R2.
+- **F14:** el enlace de idioma; el laboratorio no tiene versión en inglés.
+- Pruebas en iPhone, Android y Safari reales.
+- Auditoría completa con lector de pantalla.
+- Versión en inglés de B y C.
+- Página de Packs y fichas de caso nuevas.
+
+**Comprobado en local** (Chromium, 1440, 1920 y 390 px):
+- 19 pruebas de interacción, todas superadas: entorno de comparación, filtros, formulario, pestañas, visor, margen del carrusel y barra móvil.
+- Sin errores de consola.
+- Sin scroll horizontal en ninguna página de B ni de C.
+
+---
+
+## Recomendación: qué combinar
+
+No elijo ganadora por puntos. Por criterio de marca, claridad y conversión, combinaría así:
+
+1. **Estructura y primer impacto de C.** El posicionamiento como titular y los 3 territorios en la tira de película resuelven F8 mejor que el texto sobre vídeo, sin perder el material real. Si se quiere la emoción del montaje de B, puede ir dentro de la tira o como fondo del bloque siguiente.
+2. **Portfolio de C** («Selección» con visor) en Home y Trabajo. Escala mejor cuando haya más proyectos y da a cada uno el formato que le corresponde: vertical en tira y película en cinemascope. Las fichas con datos tipo claqueta son más fáciles de leer que una lista.
+3. **Hoja de contactos de C.** Es la prueba de capacidad de producción más clara, y es material real.
+4. **Servicios de B** (los 3 territorios en una página larga con submenú fijo), con el formato «hoja de rodaje» de C. Así todo el contenido queda visible para leer de corrido y para buscadores, sin pestañas que lo oculten.
+5. **Contacto en móvil: la barra inferior de B.** Lleva el CTA siempre al pulgar y está comprobado que no tapa contenido. **En escritorio, la cabecera de C** con WhatsApp y «Hablemos».
+6. **Estudio de C** (empezar por la persona), en cuanto haya foto real de Javier. Sin foto, el bloque intermedio de B resiste mejor el placeholder.
+7. **Formulario:** el mismo en las dos versiones (corto, por territorio y con el pack solo si aplica). El marco de claqueta de C es opcional: aporta carácter, pero no cambia la conversión.
+8. **Del conjunto:** el naranja solo para REC, corte y acción (C), y el bloque naranja de cierre de la web actual (B), que ya funciona como cierre en todas las páginas.
+
+Lo siguiente: elegir esta combinación (o la que decidas tras ver el laboratorio) y llevarla a las páginas reales en una rama, con los textos aprobados y los assets pendientes.
