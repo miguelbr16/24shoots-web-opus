@@ -12,11 +12,13 @@ export type BoardPack = {
   imgAlt: string;
   credit: string;
   href: string;
+  detail: string;
   rows: ("yes" | "no" | "opt")[];
 };
 export type BoardLabels = {
   rows: string[];
   ask: string;
+  more: string;
   yes: string;
   no: string;
   opt: string;
@@ -78,6 +80,9 @@ export function LabPackBoard({ packs, labels }: { packs: BoardPack[]; labels: Bo
               <Link href={p.href} className="cta-slab cta-slab--block" data-track="pack-cta" data-pack={p.slug}>
                 <span>{labels.ask}</span>
                 <span aria-hidden>→</span>
+              </Link>
+              <Link href={p.detail} className="lb-more t-mono">
+                {labels.more} <span className="sr-only">{p.name}</span> →
               </Link>
             </div>
           </li>

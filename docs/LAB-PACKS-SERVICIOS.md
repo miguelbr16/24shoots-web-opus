@@ -25,3 +25,12 @@ Las versiones anteriores no se han tocado: **original** (producción, commit `df
 - Packs: tres tarjetas del mismo tamaño y peso (sin insignia «todo en uno»). La parte inferior de cada tarjeta es su columna de la comparativa: no hay tarjetas y tabla por separado. Móvil: carrusel táctil con flechas y puntos.
 - Servicios: tres composiciones distintas (foto a sangre / foto junto al texto / texto con marco de imagen pendiente). Móvil: tres bloques apilados, cada uno con su composición.
 - Fondos alternados: hero oscuro → crema → oscuro. Colores de marca `#e8833a` y `#eee8df`.
+
+## Detalle de pack (`/lab/packs/completo`, `/audiovisual`, `/community`)
+Plantilla única: `src/views/lab/LabPackDetail.tsx`. Cada pack solo aporta fotos y la composición de apoyo (trío / ancha / feed vertical).
+- Contenido real: descripción = `forWhom` y «Qué incluye» = `includes` (+ extra opcional) de `src/content/packs.ts`. Sin precios, plazos ni cantidades.
+- «Informe mensual» no aparece en el detalle (sin confirmar).
+- Fotos reales; la asociación foto ↔ pack **no está confirmada** (crédito con el nombre del proyecto).
+- Textos nuevos **PENDIENTES DE APROBACIÓN**: «¿Es para tu proyecto?», «Cuéntanos tu idea y te ayudamos a definir la propuesta.», nota de fotos.
+- Las tarjetas de `/lab/packs` enlazan con «Ver detalle»; «← Volver a Packs» vuelve a `/lab/packs`. CTA «Hablemos» → `contacto?pack=<slug>`.
+- Comprobado: ida y vuelta en escritorio y móvil (36 comprobaciones OK).

@@ -20,6 +20,8 @@ const photos: Record<string, { img: string; alt: string; credit: string }> = {
   community: { img: "/media/home/physem-2.jpg", alt: "Pies sobre la línea de salida pintada en el suelo de Physem VLC", credit: "Physem VLC" },
 };
 
+export const labHref = (locale: Locale, path: string) => `${locale === "es" ? "" : "/en"}/lab/${path}`;
+
 const short = (name: string) => name.replace(/^Pack\s+/i, "");
 
 export function Pend({ children = "Pendiente de aprobación" }: { children?: string }) {
@@ -35,6 +37,7 @@ export function LabPacks({ locale }: { locale: Locale }) {
     imgAlt: photos[p.slug].alt,
     credit: photos[p.slug].credit,
     href: `${href.page(locale, "contact")}?pack=${p.slug}`,
+    detail: labHref(locale, `packs/${p.slug}`),
     rows: compare.map((r) => r.has[k]),
   }));
   return (
@@ -59,6 +62,7 @@ export function LabPacks({ locale }: { locale: Locale }) {
             labels={{
               rows: compare.map((r) => r.label[locale]),
               ask: "Pedir propuesta",
+              more: "Ver detalle",
               yes: "Incluido",
               no: "No incluido",
               opt: "Opcional",
