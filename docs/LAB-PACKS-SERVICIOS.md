@@ -44,3 +44,13 @@ Hero cinematográfico (`method-camera.jpg`), tres tarjetas con esquinas redondea
 - Móvil: carrusel con la siguiente tarjeta asomando, deslizamiento táctil y tres puntos.
 - Sin enlaces «Ver detalle» ni «Ver qué incluye». Mismos textos pendientes y misma asociación foto ↔ pack sin confirmar.
 - Pruebas: 19 comprobaciones (tarjetas iguales, sin borde/sombra, enlaces, formulario preseleccionado por pack, swipe táctil real, puntos, sin desbordamiento).
+
+## Servicios B (`/lab/servicios-b`, ya publicado como `/servicios`)
+Tres tarjetas redondeadas (Eventos corporativos, Contenido de marca, Campañas) con el mismo carrusel que Packs C. Cada botón «Pedir presupuesto» va a `/contacto?servicio=<area>` y el formulario preselecciona el tipo de proyecto. Campañas usa «IMAGEN PENDIENTE» hasta tener material real. Sección «Qué se entrega» tomada de `services.ts`.
+
+## Contacto (`/lab/contacto`, propuesta, NO aplicada a `/contacto`)
+- Cabecera con la foto real del montaje y título en versalitas condensadas (mismos textos).
+- Tarjeta oscura redondeada de contacto directo (email grande, teléfono · WhatsApp, Instagram, Valencia).
+- Formulario sobre fondo crema con campos en caja redondeada, foco visible, estado de error teñido de naranja, chips rellenos al elegir, píldora para el pack/servicio preseleccionado y tarjeta de «Recibido» redondeada.
+- En móvil el formulario va primero. Misma lógica y API que el formulario actual; estilos acotados a `.ct-form`.
+- Pendiente de aprobación: diseño. Sin clave de Resend los envíos siguen fallando.
