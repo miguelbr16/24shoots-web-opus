@@ -12,6 +12,7 @@ import { newClients, story } from "@/content/story";
 import { href, serviceSlugs, type Locale } from "@/lib/i18n";
 import { img, preloadPosters } from "@/lib/media";
 import { pageMetadata } from "@/lib/seo";
+import { LabHomeD } from "@/views/lab/LabHome";
 import { site } from "@/lib/site";
 
 export const homeMeta = (locale: Locale) =>
@@ -34,7 +35,7 @@ const M = "/media/home";
  * examples swipe sideways, secondary copy is hidden and pinned sections scroll less.
  * Media: client work published on Instagram (scripts/media/home.mjs) and the event films.
  */
-export function Home({ locale }: { locale: Locale }) {
+export function HomeStory({ locale }: { locale: Locale }) {
   const s = story(locale);
   const copy = t(locale);
   const contact = href.page(locale, "contact");
@@ -310,4 +311,12 @@ export function Home({ locale }: { locale: Locale }) {
       </section>
     </>
   );
+}
+
+/**
+ * Home: complete commercial funnel (proposal D). The previous storytelling home is kept as HomeStory
+ * (English locale for now, because the new funnel copy only exists in Spanish, and /lab/home-actual).
+ */
+export function Home({ locale }: { locale: Locale }) {
+  return locale === "es" ? <LabHomeD locale={locale} lab={false} /> : <HomeStory locale={locale} />;
 }

@@ -363,7 +363,7 @@ const D = {
   more: "Ver trabajo seleccionado",
 };
 
-export function LabHomeD({ locale }: { locale: Locale }) {
+export function LabHomeD({ locale, lab = true }: { locale: Locale; lab?: boolean }) {
   const s = story(locale);
   const w = workCopy[locale];
   const contact = href.page(locale, "contact");
@@ -488,9 +488,11 @@ export function LabHomeD({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-      <p className="wrap lb-note t-mono hm-note">
-        Propuesta D · embudo completo. Títulos de pregunta, «Qué pasa después» y apartado de estudio son texto nuevo. <Pend>Pendiente de aprobación: textos y diseño</Pend>
-      </p>
+      {lab && (
+        <p className="wrap lb-note t-mono hm-note">
+          Propuesta D · embudo completo. Títulos de pregunta, «Qué pasa después» y apartado de estudio son texto nuevo. <Pend>Pendiente de aprobación: textos y diseño</Pend>
+        </p>
+      )}
     </>
   );
 }

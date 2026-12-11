@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n";
 /** Interface and page copy. PENDING: final approval of wording by 24SHOOTS. */
 const es = {
   meta: {
-    homeTitle: "24SHOOTS — Estrategia y contenido audiovisual para marcas · Valencia",
+    homeTitle: "24SHOOTS — Estudio creativo de contenido y comunicación visual para marcas · Valencia",
     homeDescription:
       "Estudio de contenido en Valencia: estrategia, vídeo, foto y redes para marcas, negocios y personas. Lo pensamos, lo grabamos y lo hacemos funcionar.",
     orgDescription:
