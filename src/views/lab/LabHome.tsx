@@ -3,6 +3,10 @@ import Link from "next/link";
 import "@/components/lab/lab.css";
 import "@/components/work/work.css";
 import { LabPackDeck } from "@/components/lab/LabPackDeck";
+import { ContactForm } from "@/components/ContactForm";
+import { Showreel } from "@/components/work/Showreel";
+import { workCopy, workReel } from "@/content/work-page";
+import { story } from "@/content/story";
 import { MethodCarousel } from "@/components/studio/MethodCarousel";
 import { cases } from "@/content/cases";
 import { packs } from "@/content/packs";
@@ -332,6 +336,159 @@ export function LabHomeC({ locale }: { locale: Locale }) {
       </section>
       <p className="wrap lb-note t-mono hm-note">
         Propuesta C · embudo. El titular y los textos de los apartados 2, 4 y 5 son nuevos. <Pend>Pendiente de aprobación: textos y diseño</Pend>
+      </p>
+    </>
+  );
+}
+
+/* ---------- Proposal D — complete commercial funnel; each section answers a client question ---------- */
+const D = {
+  q1: "¿Qué hacéis?",
+  q2: "¿Podéis ayudarme?",
+  q2t: "Elige el área que encaja con tu proyecto",
+  q3: "¿Habéis hecho algo parecido?",
+  q3t: "Trabajo real",
+  q4: "¿Cómo trabajáis?",
+  q5: "¿Qué tengo que hacer para contrataros?",
+  q5t: "¿Hablamos de tu proyecto?",
+  q5p: "Cuéntanos qué es, cuándo es y para quién. Te responde una persona del equipo.",
+  next: "Qué pasa después",
+  steps: [
+    ["01", "Nos cuentas tu proyecto", "Con el formulario o por email."],
+    ["02", "Te respondemos", "Una persona del equipo, no un formulario automático."],
+    ["03", "Recibes una propuesta", "Con lo que necesitas para decidir."],
+  ],
+  studio: "Dirección",
+  studioMore: "Conoce el estudio",
+};
+
+export function LabHomeD({ locale }: { locale: Locale }) {
+  const s = story(locale);
+  const w = workCopy[locale];
+  const contact = href.page(locale, "contact");
+  return (
+    <>
+      {/* 1 · ATRAER + ENTENDER — ¿Qué hacéis? */}
+      <header className="ld-hero hm-hero">
+        <Image src="/media/home/hero-wide.jpg" alt="Montaje de proyectos reales: Oceans Social Club, Alex Navarro y Physem VLC" fill priority sizes="100vw" quality={82} className="object-cover" />
+        <div className="ld-hero-in wrap">
+          <p className="t-mono text-rec">{D.q1}</p>
+          <h1 className="t-credit">{T.h1}</h1>
+          <p className="t-lead">{T.lead}</p>
+          <p className="hm-tag">{s.open.p3a} {s.open.p3b}</p>
+          <div className="hm-ctas">
+            <Link href={contact} className="cta-slab">
+              <span>Pedir presupuesto</span>
+              <span aria-hidden>→</span>
+            </Link>
+            <Link href={href.page(locale, "work")} className="cta-slab cta-slab--ghost">
+              <span>{T.work}</span>
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <section className="hm-problem" aria-label={s.problem.title}>
+        <div className="wrap">
+          <p className="hm-problem-t t-credit">{s.problem.title}</p>
+          <ul>
+            {s.problem.list.map((u) => (
+              <li key={u}>{u}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 2 · IDENTIFICAR — ¿Podéis ayudarme? */}
+      <section className="ld-deck" aria-labelledby="hmd-need">
+        <div className="wrap">
+          <p className="t-mono text-rec">{D.q2}</p>
+          <h2 id="hmd-need" className="t-credit hm-h2 hm-light">
+            {D.q2t}
+          </h2>
+          <LabPackDeck packs={serviceDeck(locale)} label={D.q2t} ctaLabel="Pedir presupuesto" dotsLabel="Elegir servicio" />
+        </div>
+      </section>
+
+      {/* 3 · DESCUBRIR — ¿Habéis hecho algo parecido? */}
+      <section className="hm-work" aria-labelledby="hmd-proof">
+        <div className="wrap">
+          <p className="t-mono text-rec">{D.q3}</p>
+          <h2 id="hmd-proof" className="t-credit hm-h2">
+            {D.q3t}
+          </h2>
+          <div className="hm-reel wk-reel-in">
+            <Showreel poster={workReel.poster} mp4={workReel.mp4} label={w.reel.cta} badge={w.reel.badge} badgeShort={w.reel.badgeShort} />
+          </div>
+          <ul className="hm-proof">
+            {proof.map((p) => {
+              const c = cases.find((x) => x.slug === p.slug)!;
+              return (
+                <li key={p.slug}>
+                  <Link href={href.case(locale, p.slug)} className="hm-tile hm-tile--p">
+                    <Image src={p.img} alt={p.alt} fill sizes="(min-width: 861px) 33vw, 82vw" quality={82} className="object-cover" />
+                    <span className="hm-tile-t">
+                      <b className="t-credit">{c.client}</b>
+                      <small className="t-mono">{c.kind[locale]}</small>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href={href.page(locale, "work")} className="cta-slab cta-slab--ghost hm-all">
+            <span>{C.proofMore}</span>
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 4 · CONFIAR — ¿Cómo trabajáis? */}
+      <Method locale={locale} />
+      <section className="hm-studio on-paper" aria-label={D.studio}>
+        <div className="wrap">
+          <p className="t-mono">{D.studio}</p>
+          <p className="t-credit hm-studio-n">Javier Renovell</p>
+          <p className="t-mono">Fundador</p>
+          <Link href={href.page(locale, "studio")} className="hm-convert-mail">
+            {D.studioMore} →
+          </Link>
+        </div>
+      </section>
+
+      {/* 5 · CONTACTAR + BRIEFING Y PROPUESTA — ¿Qué tengo que hacer? */}
+      <section className="hm-convert hm-convert-d" aria-labelledby="hmd-close" id="presupuesto">
+        <div className="wrap hm-d-grid">
+          <div>
+            <p className="t-mono">{D.q5}</p>
+            <h2 id="hmd-close" className="t-credit">
+              {D.q5t}
+            </h2>
+            <p className="hm-convert-p">{D.q5p}</p>
+            <ol className="hm-next" aria-label={D.next}>
+              {D.steps.map(([n, k, d]) => (
+                <li key={n}>
+                  <span className="t-credit">{n}</span>
+                  <span>
+                    <b>{k}</b>
+                    <small>{d}</small>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <a href="mailto:info@24shoots.es" className="hm-convert-mail">
+              info@24shoots.es
+            </a>
+          </div>
+          <div className="ct-card">
+            <h3 className="t-credit ct-card-t">Pedir presupuesto</h3>
+            <ContactForm locale={locale} idPrefix="home" />
+          </div>
+        </div>
+      </section>
+      <p className="wrap lb-note t-mono hm-note">
+        Propuesta D · embudo completo. Títulos de pregunta, «Qué pasa después» y apartado de estudio son texto nuevo. <Pend>Pendiente de aprobación: textos y diseño</Pend>
       </p>
     </>
   );
