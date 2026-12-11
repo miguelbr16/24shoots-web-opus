@@ -17,7 +17,7 @@ import { href, type Locale } from "@/lib/i18n";
 
 /** Lab home proposals. Texts reuse the existing site copy; the only new lines are marked PENDIENTE. */
 const T = {
-  h1: "Tu marca ya tiene algo que contar.",
+  h1: "Tu marca tiene algo que contar.",
   lead: "Estudio creativo de contenido y comunicación visual para marcas.",
   cta: "Hablemos",
   work: "Ver trabajo",

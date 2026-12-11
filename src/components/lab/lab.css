@@ -364,7 +364,7 @@
 /* Home D */
 .hm-tag{font-size:clamp(1.2rem,1rem + .8vw,1.7rem);color:var(--color-rec);font-variation-settings:"wdth" 80;font-weight:600}
 .hm-problem{background:var(--color-ink);color:var(--color-bone);padding-block:clamp(2rem,4vw,3.4rem);border-top:1px solid rgb(238 232 223/.12)}
-.hm-problem .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5rem 3rem;align-items:center}
+.hm-problem .wrap{display:flex;flex-direction:column;gap:1.1rem;align-items:flex-start}
 .hm-problem-t{font-size:clamp(2rem,1rem + 2.6vw,3.6rem);line-height:.95}
 .hm-problem ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;color:var(--color-ash);font-size:1.15rem}
 .hm-problem li{text-decoration:line-through;text-decoration-color:var(--color-rec);text-decoration-thickness:2px}
@@ -383,7 +383,7 @@
 .hm-next b{display:block;font-size:1.1rem}
 .hm-next small{display:block;font-size:.98rem;opacity:.8;margin-top:.1rem}
 @media(max-width:860px){
-  .hm-problem .wrap,.hm-d-grid{grid-template-columns:minmax(0,1fr)}
+  .hm-d-grid{grid-template-columns:minmax(0,1fr)}
   .hm-studio .hm-convert-mail{margin-left:0}
 }
 .hm-reel.wk-reel-in{grid-template-columns:minmax(0,1fr)}
@@ -399,3 +399,7 @@
 .hm-pap-deck .lb-note{color:var(--color-soot)}
 .hm-white{background:#f8f5ef;color:var(--color-ink)}
 .hm-white .hm-h2{color:var(--color-ink)}
+
+.hm-problem.hm-pap{padding-bottom:clamp(2.6rem,5vw,4.4rem)}
+.hm-problem-t{max-width:34ch}
+.hm-problem ul{font-size:clamp(1.05rem,.9rem + .5vw,1.35rem)}
