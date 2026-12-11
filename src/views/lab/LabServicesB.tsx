@@ -30,7 +30,7 @@ export function LabServicesB({ locale }: { locale: Locale }) {
       img: ph?.img ?? "",
       alt: ph?.alt ?? "",
       credit: ph?.credit ?? "Sin material de campaña publicado",
-      ask: contact,
+      ask: `${contact}?servicio=${s.key}`,
       titleHref: href.service(locale, serviceSlugs[s.key][locale]),
       pending: ph ? undefined : "IMAGEN PENDIENTE",
     };

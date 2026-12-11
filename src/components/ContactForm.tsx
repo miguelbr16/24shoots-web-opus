@@ -8,6 +8,13 @@ import { site } from "@/lib/site";
 import { CONTACT_LIMITS, validate, type ContactErrors, type ContactField } from "@/lib/contact";
 import { packs } from "@/content/packs";
 
+/** Service area (query value, Spanish or English slug) → index in the form's project types. */
+const SERVICE_AREA: Record<string, number> = {
+  events: 0, "eventos-corporativos": 0, "corporate-events": 0,
+  brand: 1, "contenido-de-marca": 1, "brand-content": 1,
+  campaigns: 2, campanas: 2,
+};
+
 type Status = "idle" | "sending" | "sent" | "failed";
 
 /**
@@ -21,6 +28,7 @@ export function ContactForm({ locale, idPrefix = "cf", tone = "ink" }: { locale:
   const [serverError, setServerError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState("");
   const [pack, setPack] = useState("");
+  const [type, setType] = useState("");
   const started = useRef<number>(0);
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLParagraphElement>(null);
@@ -32,10 +40,13 @@ export function ContactForm({ locale, idPrefix = "cf", tone = "ink" }: { locale:
     const params = new URLSearchParams(window.location.search);
     const p = packs.find((x) => x.slug === params.get("pack"));
     if (p) setPack(p.name[locale]);
+    // ?servicio=<area> preselects the project type (order of c.types: event, brand content, campaign)
+    const area = SERVICE_AREA[params.get("servicio") ?? ""];
+    if (area !== undefined) setType(c.types[area] ?? "");
     const q = params.get("enviado");
     if (q === "1") setStatus("sent");
     if (q === "0") setStatus("failed");
-  }, [locale]);
+  }, [locale, c.types]);
 
   useEffect(() => {
     if (status === "sent" || status === "failed") resultRef.current?.focus();
@@ -135,10 +146,10 @@ export function ContactForm({ locale, idPrefix = "cf", tone = "ink" }: { locale:
           {c.type} <span className="normal-case">({c.optional})</span>
         </legend>
         <div className="flex flex-wrap gap-2">
-          {c.types.map((type, i) => (
-            <label key={type} className="chip relative">
-              <input type="radio" name="type" value={type} id={id(`type-${i}`)} />
-              <span>{type}</span>
+          {c.types.map((opt, i) => (
+            <label key={opt} className="chip relative">
+              <input type="radio" name="type" value={opt} id={id(`type-${i}`)} checked={type === opt} onChange={() => setType(opt)} />
+              <span>{opt}</span>
             </label>
           ))}
         </div>

@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
-import "@/components/offer/offer.css";
+import { LabServicesB } from "@/views/lab/LabServicesB";
 import { CaseRow } from "@/components/CaseRow";
 import { ClosingBlock } from "@/components/ClosingBlock";
 import { services, type Service } from "@/content/services";
-import { cases, caseMedia } from "@/content/cases";
+import { cases } from "@/content/cases";
 import { t } from "@/content/copy";
 import { href, serviceSlugs, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, faqJsonLd, JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -20,96 +19,8 @@ export const servicesMeta = (locale: Locale) =>
     paths: { es: href.page("es", "services"), en: href.page("en", "services") },
   });
 
-const svCopy = {
-  es: {
-    intro: "Tres áreas de trabajo. En todas, la misma idea: que la imagen sirva para comunicar algo concreto.",
-    view: "Ver servicio",
-    gets: "Qué se entrega",
-    pending: "Imagen pendiente",
-    bridgeKicker: "¿Contenido continuado?",
-    bridgeTitle: "Si necesitas contenido cada mes y no un proyecto puntual, mira los packs.",
-    bridgeCta: "Ver packs",
-  },
-  en: {
-    intro: "Three areas of work. In all of them, the same idea: images that communicate something specific.",
-    view: "View service",
-    gets: "What you get",
-    pending: "Image pending",
-    bridgeKicker: "Ongoing content?",
-    bridgeTitle: "If you need content every month rather than a one-off project, see the packs.",
-    bridgeCta: "See the packs",
-  },
-};
-
-/** Real stills only. Campaigns has no published work yet, so it shows an identified placeholder. */
-const serviceImage: Record<string, { src: string; alt: { es: string; en: string } } | undefined> = {
-  events: { src: caseMedia("premios-isabel-ferrer").cover, alt: { es: "Gala institucional: sala con luz de color y público", en: "Institutional gala: hall with coloured light and audience" } },
-  brand: { src: "/media/home/line-brand.jpg", alt: { es: "Rótulo dorado de Oceans Social Club sobre una pared oscura", en: "Gold sign of Oceans Social Club on a dark wall" } },
-};
-
-export function ServicesView({ locale }: { locale: Locale }) {
-  const c = t(locale).servicesPage;
-  const v = svCopy[locale];
-  return (
-    <>
-      <header className="sv-hero wrap">
-        <p className="t-mono text-rec">24SHOOTS / {c.title}</p>
-        <h1 className="t-credit">{c.title}</h1>
-        <p className="t-lead">{v.intro}</p>
-      </header>
-
-      <section className="sv-sec" aria-label={c.title}>
-        <ol className="wrap sv-list">
-          {services.map((s) => {
-            const img = serviceImage[s.key];
-            const to = href.service(locale, serviceSlugs[s.key][locale]);
-            return (
-              <li key={s.key} className="sv-card">
-                <Link href={to} className="sv-media" aria-label={`${s.name[locale]} — ${v.view}`} tabIndex={-1}>
-                  {img ? (
-                    <Image src={img.src} alt={img.alt[locale]} fill sizes="(min-width: 861px) 33vw, 92vw" quality={68} className="object-cover" />
-                  ) : (
-                    <span className="sv-pending">{v.pending}</span>
-                  )}
-                  <span className="sv-n t-credit" aria-hidden>
-                    {s.index}
-                  </span>
-                </Link>
-                <div className="sv-body">
-                  <h2 className="t-credit">
-                    <Link href={to}>{s.name[locale]}</Link>
-                  </h2>
-                  <p className="sv-line">{s.line[locale]}</p>
-                  <p className="t-mono sv-gets">{v.gets}</p>
-                  <ul>
-                    {s.deliverables[locale].slice(0, 3).map((d) => (
-                      <li key={d}>{d}</li>
-                    ))}
-                  </ul>
-                  <Link href={to} className="sv-more t-mono">
-                    {v.view} →
-                  </Link>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      <section className="pk-bridge">
-        <div className="wrap">
-          <p className="t-mono text-ash">{v.bridgeKicker}</p>
-          <p className="t-h3">{v.bridgeTitle}</p>
-          <Link className="cta-slab cta-slab--ghost" href={href.page(locale, "packs")}>
-            <span>{v.bridgeCta}</span>
-            <span aria-hidden>→</span>
-          </Link>
-        </div>
-      </section>
-      <ClosingBlock locale={locale} tone="dark" />
-    </>
-  );
-}
+/** Services index: three photographic cards whose quote button preselects the area in the contact form. */
+export const ServicesView = ({ locale }: { locale: Locale }) => <LabServicesB locale={locale} />;
 
 export const serviceMeta = (locale: Locale, s: Service) =>
   pageMetadata({
