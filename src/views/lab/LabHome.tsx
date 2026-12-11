@@ -360,6 +360,7 @@ const D = {
   ],
   studio: "Dirección",
   studioMore: "Conoce el estudio",
+  more: "Ver trabajo seleccionado",
 };
 
 export function LabHomeD({ locale }: { locale: Locale }) {
@@ -412,9 +413,9 @@ export function LabHomeD({ locale }: { locale: Locale }) {
       </section>
 
       {/* 3 · DESCUBRIR — ¿Habéis hecho algo parecido? */}
-      <section className="hm-work hm-white" aria-labelledby="hmd-proof">
+      <section className="hm-work" aria-labelledby="hmd-proof">
         <div className="wrap">
-          <p className="t-mono text-rec-deep">{D.q3}</p>
+          <p className="t-mono text-rec">{D.q3}</p>
           <h2 id="hmd-proof" className="t-credit hm-h2">
             {D.q3t}
           </h2>
@@ -437,8 +438,8 @@ export function LabHomeD({ locale }: { locale: Locale }) {
               );
             })}
           </ul>
-          <Link href={href.page(locale, "work")} className="cta-slab cta-slab--ink hm-all">
-            <span>{C.proofMore}</span>
+          <Link href={href.page(locale, "work")} className="cta-slab cta-slab--ghost hm-all">
+            <span>{D.more}</span>
             <span aria-hidden>→</span>
           </Link>
         </div>
