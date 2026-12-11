@@ -53,7 +53,7 @@ export function StudioView({ locale }: { locale: Locale }) {
           </div>
           <MethodCarousel
             steps={steps}
-            labels={{ list: c.methodLabel, prev: c.prev, next: c.next, ref: c.ref, goTo: c.steps.map((s, k) => c.goTo(k + 1, s.k)) }}
+            labels={{ list: c.methodLabel, goTo: c.steps.map((s, k) => c.goTo(k + 1, s.k)) }}
           />
         </div>
       </section>

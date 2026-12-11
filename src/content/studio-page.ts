@@ -1,4 +1,3 @@
-import { story } from "@/content/story";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -31,10 +30,10 @@ export const studioCopy = {
     goTo: (n: number, t: string) => `Ir a la fase ${n}: ${t}`,
     ref: "Imagen de referencia · sustituir",
     steps: [
-      { n: "01", k: "Pensar", d: story("es").method.items[0].d },
-      { n: "02", k: "Preparar", d: story("es").method.items[1].d },
-      { n: "03", k: "Grabar", d: story("es").method.items[2].d },
-      { n: "04", k: "Entregar", d: "Entregamos las piezas en los formatos que vas a usar: la película, sus versiones verticales y la fotografía." },
+      { n: "01", k: "Pensar", d: "Entendemos tu marca, a quién le hablas y qué quieres conseguir." },
+      { n: "02", k: "Preparar", d: "Definimos el guion, los planos, los recursos y la organización del rodaje." },
+      { n: "03", k: "Grabar", d: "Rodamos y fotografiamos siguiendo el plan acordado." },
+      { n: "04", k: "Entregar", d: "Preparamos las piezas en los formatos acordados: película, versiones verticales y fotografía." },
     ],
     dirKicker: "Dirección",
     founder: "Fundador",
@@ -58,10 +57,10 @@ export const studioCopy = {
     goTo: (n: number, t: string) => `Go to phase ${n}: ${t}`,
     ref: "Reference image · to be replaced",
     steps: [
-      { n: "01", k: "Think", d: story("en").method.items[0].d },
-      { n: "02", k: "Prepare", d: story("en").method.items[1].d },
-      { n: "03", k: "Shoot", d: story("en").method.items[2].d },
-      { n: "04", k: "Deliver", d: "We deliver the pieces in the formats you’ll use: the film, its vertical versions and the photography." },
+      { n: "01", k: "Think", d: "We get to know your brand, your audience and what you want to achieve." },
+      { n: "02", k: "Prepare", d: "We define the script, the shots, the resources and how the shoot is organised." },
+      { n: "03", k: "Shoot", d: "We film and photograph following the agreed plan." },
+      { n: "04", k: "Deliver", d: "We prepare the pieces in the agreed formats: film, vertical versions and photography." },
     ],
     dirKicker: "Direction",
     founder: "Founder",
@@ -78,8 +77,8 @@ export const studioImages = {
   hero: "/media/imperia-scm/stills/02.jpg",
   // Real stills from the published films (1920x1080), shown sharp. Provisional choice, to be reviewed.
   steps: [
-    "/media/imperia-scm/stills/06.jpg",
-    "/media/premios-isabel-ferrer/stills/03.jpg",
+    "/media/imperia-scm/stills/03.jpg",
+    "/media/premios-innovacion-valencia/stills/02.jpg",
     "/media/gala-esport-manises/stills/04.jpg",
     "/media/huhtamaki-50/stills/01.jpg",
   ],
