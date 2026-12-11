@@ -16,6 +16,7 @@ const NEW = {
 };
 const photos: Record<string, { img: string; alt: string; credit: string } | undefined> = {
   events: { img: "/media/premios-isabel-ferrer/stills/03.jpg", alt: "Sala de una gala con tubos de luz de colores y público", credit: "XXVIII Premios Isabel Ferrer" },
+  campaigns: { img: "/media/premios-isabel-ferrer/stills/01.jpg", alt: "Tres trofeos rosas sobre una mesa con fondo azul", credit: "XXVIII Premios Isabel Ferrer · imagen provisional" },
   brand: { img: "/media/home/line-brand.jpg", alt: "Rótulo dorado de Oceans Social Club sobre una pared oscura", credit: "Oceans Social Club" },
 };
 
@@ -38,7 +39,7 @@ export function LabServicesB({ locale }: { locale: Locale }) {
   return (
     <>
       <header className="ld-hero">
-        <Image src="/media/home/method-camera.jpg" alt="Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano" fill priority sizes="100vw" quality={72} className="object-cover" />
+        <Image src="/media/imperia-scm/stills/02.jpg" alt="Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano" fill priority sizes="100vw" quality={72} className="object-cover" />
         <div className="ld-hero-in wrap">
           <p className="t-mono text-rec">24SHOOTS / Servicios</p>
           <h1 className="t-credit">Servicios</h1>

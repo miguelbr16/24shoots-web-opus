@@ -36,7 +36,7 @@ export function LabPacksB({ locale }: { locale: Locale }) {
   return (
     <>
       <header className="lb-hero">
-        <Image src="/media/home/method-camera.jpg" alt="Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano" fill priority sizes="100vw" quality={72} className="object-cover" />
+        <Image src="/media/imperia-scm/stills/02.jpg" alt="Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano" fill priority sizes="100vw" quality={72} className="object-cover" />
         <div className="lb-hero-in wrap">
           <p className="t-mono text-rec">24SHOOTS / Packs</p>
           <h1 className="t-credit">Packs</h1>

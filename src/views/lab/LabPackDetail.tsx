@@ -23,7 +23,7 @@ const art: Record<string, { art: "trio" | "wide" | "feed"; hero: Photo; support:
   },
   audiovisual: {
     art: "wide",
-    hero: { src: "/media/home/method-camera.jpg", alt: "Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano", credit: "24SHOOTS en rodaje" },
+    hero: { src: "/media/imperia-scm/stills/02.jpg", alt: "Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano", credit: "24SHOOTS en rodaje" },
     support: [
       { src: "/media/huhtamaki-50/stills/01.jpg", alt: "Vista aérea con dron de la planta de Huhtamaki", credit: "Huhtamaki · 50 aniversario" },
       { src: "/media/home/aurum-2.jpg", alt: "Casa de campo vista desde el aire", credit: "Aurum Capital Properties" },

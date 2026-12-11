@@ -17,7 +17,7 @@ const NEW = {
 
 /** Real stills only. Campaigns has no published work: an identified placeholder is shown. */
 const media = {
-  hero: { src: "/media/home/method-camera.jpg", alt: "Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano" },
+  hero: { src: "/media/imperia-scm/stills/02.jpg", alt: "Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano" },
   events: { src: "/media/premios-isabel-ferrer/stills/03.jpg", alt: "Sala de una gala con tubos de luz de colores y público", credit: "XXVIII Premios Isabel Ferrer" },
   brand: { src: "/media/home/line-brand.jpg", alt: "Rótulo dorado de Oceans Social Club sobre una pared oscura", credit: "Oceans Social Club" },
 };
