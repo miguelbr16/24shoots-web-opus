@@ -2,7 +2,7 @@
 
 Fecha: 2026-12-11. Versión revisada: la web de prueba de Cloudflare (`24shoots-web`), noindex, rama `claude/lab-packs-servicios`.
 Qué se ha medido: 13 páginas (es + home en inglés + 404) en escritorio (1440 px) y móvil (390 px).
-Capturas guardadas en esta carpeta: `capturas/` (140 fotogramas sueltos), `hojas/` (una hoja por página y dispositivo) y `datos.json` (metadatos, enlaces, peso, tiempos).
+Capturas guardadas en esta carpeta: `hojas/` (una hoja por página y dispositivo; los 140 fotogramas sueltos se retiraron del repositorio, siguen en el historial de Git) y `datos.json` (metadatos, enlaces, peso, tiempos).
 
 Objetivo de la auditoría: que la web atraiga visitantes a la parte alta del embudo, que se pueda seguir trabajándolos con otras estrategias (email, contenido, inbound, redes, anuncios) y que lleguen a comprar y a repetir.
 

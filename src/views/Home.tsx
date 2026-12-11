@@ -33,7 +33,7 @@ const M = "/media/home";
  * → 3 four lines of work → 4 examples (carousel) → 5 who is behind it → 6 trust
  * → 7 how to start (packs + contact). On phones the same story is shorter: lines and
  * examples swipe sideways, secondary copy is hidden and pinned sections scroll less.
- * Media: client work published on Instagram (scripts/media/home.mjs) and the event films.
+ * Media: client work published on Instagram and the event films.
  */
 export function HomeStory({ locale }: { locale: Locale }) {
   const s = story(locale);

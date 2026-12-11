@@ -20,4 +20,4 @@ Reconstrucción completa (V2). Detalle y motivos en `docs/V2-MASTER-PLAN.md`.
 ### Eliminado
 - Proyectos, reseñas, métricas y logos de clientes inventados.
 - Packs, diez fichas de servicio genéricas, rueda de logos, marquees, FAQ de home, Instagram embebido, botón flotante de WhatsApp.
-- 190 MB de reels y el vídeo de Sol y Luna Events del despliegue (conservados en `archive/media/`).
+- 190 MB de reels y el vídeo de Sol y Luna Events del despliegue (retirados después del repositorio; siguen en el historial de Git).

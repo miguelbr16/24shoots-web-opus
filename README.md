@@ -32,7 +32,7 @@ src/
   lib/                 i18n (rutas y mapa de idioma), seo (metadata + JSON-LD), site (datos), contact
 scripts/media/         Pipeline de vídeo/imagen (ffmpeg)
 scripts/qa/            QA: barrido de rutas × viewports, axe, interacciones
-archive/               V1, notas, cuestionarios, backups y media no usada. No se despliega.
+archive/               Notas del cliente, textos legales y packs, logo original. No se despliega.
 ```
 
 `next.config.ts` contiene el rewrite de idioma (raíz → `/es` interno), las redirecciones 301 de todas las URLs de V1 y las cabeceras.
