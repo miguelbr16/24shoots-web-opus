@@ -34,3 +34,6 @@ Plantilla única: `src/views/lab/LabPackDetail.tsx`. Cada pack solo aporta fotos
 - Textos nuevos **PENDIENTES DE APROBACIÓN**: «¿Es para tu proyecto?», «Cuéntanos tu idea y te ayudamos a definir la propuesta.», nota de fotos.
 - Las tarjetas de `/lab/packs` enlazan con «Ver detalle»; «← Volver a Packs» vuelve a `/lab/packs`. CTA «Hablemos» → `contacto?pack=<slug>`.
 - Comprobado: ida y vuelta en escritorio y móvil (36 comprobaciones OK).
+
+## Packs · alternativa B (`/lab/packs-b`, detalle en `/lab/packs-b/<slug>`)
+Tarjetas altas con foto real, título encima y «Ver detalle», según la referencia elegida. Móvil: pestañas + carrusel táctil. La comparativa se mantiene debajo en una tabla compacta (las tarjetas ya no listan entregables, así que no se duplica); se puede quitar si se prefiere. Mismos textos pendientes y misma asociación foto ↔ pack sin confirmar. Hero con `method-camera.jpg` (real).

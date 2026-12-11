@@ -46,14 +46,14 @@ const NEW = { closeTitle: "¿Es para tu proyecto?", closeText: "Cuéntanos tu id
 
 const nameOf = (p: Pack, locale: Locale) => p.name[locale].replace(/^Pack\s+/i, "");
 
-export function LabPackDetail({ locale, pack }: { locale: Locale; pack: Pack }) {
+export function LabPackDetail({ locale, pack, base = "packs" }: { locale: Locale; pack: Pack; base?: string }) {
   const a = art[pack.slug];
   const name = nameOf(pack, locale);
   return (
     <>
       <div className="pd-back">
         <div className="wrap">
-          <Link href={labHref(locale, "packs")} className="t-mono">
+          <Link href={labHref(locale, base)} className="t-mono">
             ← Volver a Packs
           </Link>
         </div>
