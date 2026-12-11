@@ -99,7 +99,7 @@ const nextConfig: NextConfig = {
         { source: "/", destination: "/es" },
         // Everything that is not English, an API route or a Next internal is Spanish.
         // Written as first segment + rest so the destination can be rebuilt by any router
-        // (Next on Vercel and OpenNext on Cloudflare Workers).
+        // (OpenNext on Cloudflare Workers).
         { source: "/:first((?!(?:en|es|api|_next)(?:/|$))[^/]+)/:rest*", destination: "/es/:first/:rest*" },
       ],
       fallback: [],

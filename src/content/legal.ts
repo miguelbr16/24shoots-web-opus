@@ -70,7 +70,7 @@ export const legal: Record<"legal" | "privacy" | "cookies", L<Doc>> = {
         {
           h: "Encargados del tratamiento",
           p: [
-            "Vercel Inc. (alojamiento del sitio y medición anónima de visitas) y Resend (envío del formulario por email). Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (cláusulas contractuales tipo).",
+            "Cloudflare, Inc. (alojamiento del sitio y medición anónima de visitas) y Resend (envío del formulario por email). Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (cláusulas contractuales tipo).",
             "Si nos escribes por WhatsApp, ese canal se rige también por las condiciones de WhatsApp (Meta).",
           ],
         },
@@ -96,7 +96,7 @@ export const legal: Record<"legal" | "privacy" | "cookies", L<Doc>> = {
         {
           h: "Processors",
           p: [
-            "Vercel Inc. (hosting and anonymous visit measurement) and Resend (delivery of the form by email). These providers may process data outside the European Economic Area under the safeguards set out in the GDPR (standard contractual clauses).",
+            "Cloudflare, Inc. (hosting and anonymous visit measurement) and Resend (delivery of the form by email). These providers may process data outside the European Economic Area under the safeguards set out in the GDPR (standard contractual clauses).",
             "If you contact us on WhatsApp, that channel is also governed by WhatsApp's (Meta) terms.",
           ],
         },
@@ -116,10 +116,10 @@ export const legal: Record<"legal" | "privacy" | "cookies", L<Doc>> = {
           h: "No usamos cookies de seguimiento",
           p: [
             "Este sitio no instala cookies publicitarias, analíticas ni de terceros. Por eso no te mostramos un banner de consentimiento.",
-            "Para saber cuántas personas visitan cada página y cómo se comporta el sitio usamos Vercel Web Analytics y Speed Insights, que funcionan sin cookies y sin identificarte: los datos se agregan y no permiten seguirte entre sitios ni entre visitas.",
+            "Para saber cuántas personas visitan cada página y cómo se comporta el sitio usamos Cloudflare Web Analytics, que funciona sin cookies y sin identificarte: los datos se agregan y no permiten seguirte entre sitios ni entre visitas.",
           ],
         },
-        { h: "Técnicas", p: ["El alojamiento (Vercel) puede usar mecanismos estrictamente necesarios para servir el sitio de forma segura. No requieren consentimiento."] },
+        { h: "Técnicas", p: ["El alojamiento (Cloudflare) puede usar mecanismos estrictamente necesarios para servir el sitio de forma segura. No requieren consentimiento."] },
         { h: "Enlaces externos", p: ["Los enlaces a Instagram o WhatsApp llevan a servicios de terceros, que aplican sus propias políticas cuando los visitas."] },
       ],
     },
@@ -130,10 +130,10 @@ export const legal: Record<"legal" | "privacy" | "cookies", L<Doc>> = {
           h: "We do not use tracking cookies",
           p: [
             "This site sets no advertising, analytics or third-party cookies. That is why there is no consent banner.",
-            "To know how many people visit each page and how the site performs we use Vercel Web Analytics and Speed Insights, which work without cookies and without identifying you: data is aggregated and cannot follow you across sites or visits.",
+            "To know how many people visit each page and how the site performs we use Cloudflare Web Analytics, which works without cookies and without identifying you: data is aggregated and cannot follow you across sites or visits.",
           ],
         },
-        { h: "Technical", p: ["Our host (Vercel) may use strictly necessary mechanisms to serve the site securely. These do not require consent."] },
+        { h: "Technical", p: ["Our host (Cloudflare) may use strictly necessary mechanisms to serve the site securely. These do not require consent."] },
         { h: "External links", p: ["Links to Instagram or WhatsApp lead to third-party services, which apply their own policies when you visit them."] },
       ],
     },

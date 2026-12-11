@@ -67,4 +67,4 @@ Necesita Playwright (global o `npx playwright`). `run.mjs` recorre 16 rutas × 9
 
 ## Despliegue
 
-Vercel. Variables: ver `.env.example`. Las previews no se indexan (`VERCEL_ENV !== production` → `noindex`, `robots.txt` bloquea). Analítica: Vercel Web Analytics y Speed Insights (sin cookies), que hay que activar en el proyecto de Vercel.
+Cloudflare Workers (ver `docs/CLOUDFLARE.md`). Variables: ver `.env.example`. Las previews no se indexan (`SITE_ENV !== production` → `noindex`, `robots.txt` bloquea). Analítica: Cloudflare Web Analytics (sin cookies), con `NEXT_PUBLIC_CF_BEACON_TOKEN`.

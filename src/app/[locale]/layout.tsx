@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../globals.css";
 import { archivo, plexMono } from "@/lib/fonts";
 import { htmlLang, isLocale, locales, type Locale } from "@/lib/i18n";
@@ -54,13 +52,7 @@ export default async function LocaleLayout({
         <Footer locale={locale} />
         <WhatsApp locale={locale} />
         <Reveal />
-        {/* Provider-specific, cookieless analytics: only on the platform that serves the site. */}
-        {process.env.VERCEL === "1" && (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        )}
+        {/* Cloudflare Web Analytics: cookieless, only when the token is set. */}
         {process.env.NEXT_PUBLIC_CF_BEACON_TOKEN && (
           <script
             defer

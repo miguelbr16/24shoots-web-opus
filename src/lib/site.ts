@@ -4,7 +4,7 @@
  */
 export const site = {
   name: "24SHOOTS",
-  /** Canonical origin. Set SITE_URL in Vercel once the domain is live. */
+  /** Canonical origin. Set SITE_URL in Cloudflare once the domain is live. */
   url: (process.env.SITE_URL || "https://24shoots.es").replace(/\/$/, ""),
   city: { es: "Valencia", en: "Valencia" },
   country: "ES",
@@ -31,12 +31,10 @@ export const site = {
 
 /**
  * Index only the production deployment; previews stay out of search engines.
- * Provider-neutral: SITE_ENV=production (Cloudflare or any host) wins; Vercel sets VERCEL_ENV.
+ * SITE_ENV=production (Cloudflare) enables indexing.
  */
 export const isIndexable = process.env.SITE_ENV
   ? process.env.SITE_ENV === "production"
-  : process.env.VERCEL_ENV
-    ? process.env.VERCEL_ENV === "production"
-    : process.env.NODE_ENV === "production";
+  : process.env.NODE_ENV === "production";
 
 export const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${site.url}${path === "/" ? "" : path}`);

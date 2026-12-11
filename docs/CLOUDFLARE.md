@@ -22,7 +22,7 @@ Pendiente:
 
 El código ya no depende de Vercel:
 - La indexación depende de `SITE_ENV`.
-- Vercel Analytics solo se carga si `VERCEL=1`. En Cloudflare se usa Web Analytics (sin cookies) cuando se define `NEXT_PUBLIC_CF_BEACON_TOKEN`.
+- Analítica: Cloudflare Web Analytics (sin cookies) cuando se define `NEXT_PUBLIC_CF_BEACON_TOKEN`.
 - La IP del formulario se lee de `cf-connecting-ip`.
 - Las películas se sirven desde `NEXT_PUBLIC_FILM_BASE`.
 
@@ -72,7 +72,7 @@ El código ya no depende de Vercel:
 
 - `npm run cf:preview` levanta el sitio en `http://localhost:8787` con `workerd`. El paso de *populate cache* de OpenNext (incluido en `preview` y `deploy`) es el que publica las páginas prerenderizadas: **no basta con `wrangler dev` a secas**.
 - La reescritura «español en la raíz» (`next.config.ts`) está escrita como `/:first/:rest*` porque el router de OpenNext no recompone un parámetro con barras. Es equivalente en Vercel.
-- Vercel queda como entorno de previews de la rama; el plan Hobby no permite uso comercial.
+- Vercel ya no se usa: ni código, ni analítica ni dependencias.
 
 
 ## Nota: indexación

@@ -40,7 +40,6 @@ for (const w of VPS) {
     const page = await ctx.newPage();
     const errors = [];
     const failed = [];
-    // Vercel Analytics/Speed Insights scripts only exist on Vercel deployments.
     page.on("console", (m) => m.type() === "error" && !/_vercel|Failed to load resource: the server responded with a status of 404/.test(m.text()) && errors.push(m.text()));
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("response", (r) => r.status() >= 400 && !r.url().includes("/_vercel/") && failed.push(`${r.status()} ${r.url()}`));
