@@ -20,9 +20,9 @@ const photos: Record<string, { img: string; alt: string; credit: string } | unde
   brand: { img: "/media/home/line-brand.jpg", alt: "Rótulo dorado de Oceans Social Club sobre una pared oscura", credit: "Oceans Social Club" },
 };
 
-export function LabServicesB({ locale }: { locale: Locale }) {
+export function serviceDeck(locale: Locale): DeckPack[] {
   const contact = href.page(locale, "contact");
-  const deck: DeckPack[] = services.map((s) => {
+  return services.map((s) => {
     const ph = photos[s.key];
     return {
       slug: s.key,
@@ -36,6 +36,11 @@ export function LabServicesB({ locale }: { locale: Locale }) {
       pending: ph ? undefined : "IMAGEN PENDIENTE",
     };
   });
+}
+
+export function LabServicesB({ locale }: { locale: Locale }) {
+  const contact = href.page(locale, "contact");
+  const deck = serviceDeck(locale);
   return (
     <>
       <header className="ld-hero">
