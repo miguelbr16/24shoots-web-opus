@@ -37,3 +37,10 @@ Plantilla única: `src/views/lab/LabPackDetail.tsx`. Cada pack solo aporta fotos
 
 ## Packs · alternativa B (`/lab/packs-b`, detalle en `/lab/packs-b/<slug>`)
 Tarjetas altas con foto real, título encima y «Ver detalle», según la referencia elegida. Móvil: pestañas + carrusel táctil. La comparativa se mantiene debajo en una tabla compacta (las tarjetas ya no listan entregables, así que no se duplica); se puede quitar si se prefiere. Mismos textos pendientes y misma asociación foto ↔ pack sin confirmar. Hero con `method-camera.jpg` (real).
+
+## Packs · alternativa C (`/lab/packs-c`)
+Hero cinematográfico (`method-camera.jpg`), tres tarjetas con esquinas redondeadas y sin bordes, y botón naranja «Pedir presupuesto» en cada una. Comparativa debajo y cierre «¿Hablamos de tu pack?» con «Hablemos».
+- Botones → `/contacto?pack=<slug>`. El formulario existente (`ContactForm.tsx`) ya lee `?pack=` y envía el pack seleccionado (campo oculto `pack`, línea «Pack» en el correo); no se ha creado ningún formulario nuevo.
+- Móvil: carrusel con la siguiente tarjeta asomando, deslizamiento táctil y tres puntos.
+- Sin enlaces «Ver detalle» ni «Ver qué incluye». Mismos textos pendientes y misma asociación foto ↔ pack sin confirmar.
+- Pruebas: 19 comprobaciones (tarjetas iguales, sin borde/sombra, enlaces, formulario preseleccionado por pack, swipe táctil real, puntos, sin desbordamiento).
