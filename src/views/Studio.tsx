@@ -27,7 +27,7 @@ export function StudioView({ locale }: { locale: Locale }) {
     <>
       <section className="sd-hero" aria-labelledby="studio-title">
         <div className="sd-hero-img">
-          <Image src={studioImages.hero} alt={c.heroAlt} fill priority sizes="100vw" quality={70} className="object-cover" />
+          <Image src={studioImages.hero} alt={c.heroAlt} fill priority sizes="100vw" quality={82} className="object-cover" />
         </div>
         <div className="sd-hero-txt">
           <p className="t-mono">
@@ -60,7 +60,7 @@ export function StudioView({ locale }: { locale: Locale }) {
 
       <section className="sd-dir" aria-labelledby="dir-title">
         <div className="sd-dir-img">
-          <Image src={studioImages.founder} alt={c.portraitAlt} fill sizes="(min-width: 861px) 50vw, 45vw" quality={70} />
+          <Image src={studioImages.founder} alt={c.portraitAlt} fill sizes="(min-width: 861px) 50vw, 45vw" quality={82} />
           <span className="sd-ref">{c.portraitRef}</span>
         </div>
         <div className="sd-dir-txt">
@@ -84,8 +84,7 @@ export function StudioView({ locale }: { locale: Locale }) {
           <ul className="sd-gal" aria-label={c.teamLabel}>
             {studioImages.team.map((src) => (
               <li key={src}>
-                <Image src={src} alt="" fill sizes="(min-width: 861px) 40vw, 78vw" quality={70} />
-                <span className="sd-ref">{c.ref}</span>
+                <Image src={src} alt="" fill sizes="(min-width: 861px) 40vw, 78vw" quality={82} />
               </li>
             ))}
           </ul>

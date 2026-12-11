@@ -12,7 +12,7 @@ export function Showreel({ poster, mp4, label, badge, badgeShort }: { poster: st
         <video src={mp4} poster={poster} controls autoPlay muted playsInline />
       ) : (
         <button type="button" onClick={() => setOn(true)} aria-label={label}>
-          <Image src={poster} alt="" fill sizes="(min-width: 861px) 66vw, 50vw" quality={68} className="object-cover" />
+          <Image src={poster} alt="" fill sizes="(min-width: 861px) 66vw, 50vw" quality={82} className="object-cover" />
           <span className="wk-play">
             <span aria-hidden>▶</span>
             {label}

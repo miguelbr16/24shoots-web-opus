@@ -76,7 +76,17 @@ export const studioCopy = {
 
 export const studioImages = {
   hero: "/media/imperia-scm/stills/02.jpg",
-  steps: ["pensar", "preparar", "grabar", "entregar"].map((k) => `${R}ref-${k}.jpg`),
+  // Real stills from the published films (1920x1080), shown sharp. Provisional choice, to be reviewed.
+  steps: [
+    "/media/imperia-scm/stills/06.jpg",
+    "/media/premios-isabel-ferrer/stills/03.jpg",
+    "/media/gala-esport-manises/stills/04.jpg",
+    "/media/huhtamaki-50/stills/01.jpg",
+  ],
   founder: `${R}ref-javier.jpg`,
-  team: [1, 2, 3].map((i) => `${R}ref-equipo-${i}.jpg`),
+  team: [
+    "/media/gala-esport-manises/stills/07.jpg",
+    "/media/huhtamaki-50/stills/04.jpg",
+    "/media/premios-innovacion-valencia/stills/07.jpg",
+  ],
 };

@@ -40,7 +40,7 @@ export function LabPackDeck({ packs, label, ctaLabel, dotsLabel }: { packs: Deck
               </span>
             ) : (
               <>
-                <Image src={p.img} alt={p.alt} fill sizes="(min-width: 861px) 31vw, 78vw" quality={74} className="object-cover" />
+                <Image src={p.img} alt={p.alt} fill sizes="(min-width: 861px) 31vw, 78vw" quality={82} className="object-cover" />
                 <span className="lb-credit t-mono">{p.credit}</span>
               </>
             )}

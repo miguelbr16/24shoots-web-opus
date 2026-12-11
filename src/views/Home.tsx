@@ -49,7 +49,7 @@ export function Home({ locale }: { locale: Locale }) {
 
   const art = s.method.art;
   const half = "(min-width: 768px) 50vw, 100vw";
-  const shoot = img(`${M}/method-camera.jpg`, 1200, 900, half);
+  const shoot = img("/media/imperia-scm/stills/02.jpg", 1920, 1080, half);
   const board = [1, 2, 3, 4].map((n) => img(`${M}/board-${n}.jpg`, 360, 640, "(min-width: 768px) 10vw, 22vw"));
   const media = [
     <CalendarArt key="c" art={art} label={art.calendarAlt} />,

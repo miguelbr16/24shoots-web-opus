@@ -21,8 +21,9 @@ export function Header({ locale }: { locale: Locale }) {
     { href: href.page(locale, "packs"), label: c.packs },
     { href: href.page(locale, "services"), label: c.services },
     { href: href.page(locale, "studio"), label: c.studio },
-    { href: href.page(locale, "contact"), label: c.contact },
   ];
+  // The orange «Hablemos» button already goes to Contacto on desktop; the mobile menu keeps the link.
+  const mobileLinks = [...links, { href: href.page(locale, "contact"), label: c.contact }];
   const contactHref = href.page(locale, "contact");
   const isCurrent = (h: string) => pathname === h || pathname.startsWith(h + "/");
 
@@ -128,7 +129,7 @@ export function Header({ locale }: { locale: Locale }) {
       >
         <nav aria-label={locale === "es" ? "Menú" : "Menu"} className="wrap pt-8">
           <ul>
-            {links.map((l, i) => (
+            {mobileLinks.map((l, i) => (
               <li key={l.href} className="rule-b">
                 <Link
                   href={l.href}

@@ -12,7 +12,7 @@ export function Hero({ locale }: { locale: Locale }) {
     const k = cases.find((x) => x.slug === slug)!;
     return { client: k.client, title: k.title[locale], href: href.case(locale, k.slug) };
   });
-  const common = { alt: "", quality: 70 };
+  const common = { alt: "", quality: 82 };
   const wide = getImageProps({ ...common, src: "/media/hero/poster-16x9.jpg", width: 1920, height: 1080, sizes: "(min-width: 1024px) 75vw, 100vw" }).props;
   const tall = getImageProps({ ...common, src: "/media/hero/poster-4x5.jpg", width: 864, height: 1080, sizes: "100vw" }).props;
 

@@ -207,5 +207,5 @@ export const workCopy = {
 };
 
 export const workReel = { poster: "/media/work/reel.jpg", mp4: "/media/work/reel.mp4" };
-export const workImages = { opening: st("gala-esport-manises", 7), behind: `${H}method-camera.jpg` };
+export const workImages = { opening: st("gala-esport-manises", 7), behind: st("imperia-scm", 2) };
 export const allFilms = (locale: Locale) => cases.map((k) => ({ client: k.client, href: href.case(locale, k.slug) }));

@@ -24,7 +24,7 @@ export function CaseRow({ c, locale, index, flip, headingLevel = "h3" }: { c: Ca
           alt={c.stillAlts[locale][coverIndex] ?? ""}
           fill
           sizes="(min-width: 768px) 66vw, 100vw"
-          quality={70}
+          quality={82}
           className="object-cover transition-transform duration-700 ease-[var(--ease-cut)] group-hover:scale-[1.015]"
         />
         <PreviewLoop webm={m.preview.webm} mp4={m.preview.mp4} />

@@ -20,7 +20,7 @@ function Media({ m }: { m: WMedia }) {
   const poster = m.kind === "loop" ? m.poster : m.src;
   return (
     <span className="wk-m" style={{ aspectRatio: m.ratio }}>
-      <Image src={poster} alt={m.alt} fill sizes="(min-width: 1100px) 42vw, (min-width: 861px) 60vw, 92vw" quality={68} className="object-cover" />
+      <Image src={poster} alt={m.alt} fill sizes="(min-width: 1100px) 42vw, (min-width: 861px) 60vw, 92vw" quality={82} className="object-cover" />
       {m.kind === "loop" && <PreviewLoop webm={m.webm} mp4={m.mp4} />}
     </span>
   );

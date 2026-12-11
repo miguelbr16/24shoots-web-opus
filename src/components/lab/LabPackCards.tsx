@@ -39,7 +39,7 @@ export function LabPackCards({ packs, labels }: { packs: TallPack[]; labels: Tal
       <ul className="lc-cards" ref={ref} aria-label={labels.list}>
         {packs.map((p, k) => (
           <li key={p.slug} className="lc-card" aria-label={`${k + 1} / ${n}`}>
-            <Image src={p.img} alt={p.alt} fill sizes="(min-width: 861px) 31vw, 86vw" quality={74} className="object-cover" />
+            <Image src={p.img} alt={p.alt} fill sizes="(min-width: 861px) 31vw, 86vw" quality={82} className="object-cover" />
             <span className="lb-credit t-mono">{p.credit}</span>
             <div className="lc-txt">
               <h3 className="t-credit">

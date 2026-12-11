@@ -42,7 +42,7 @@ export function WorkIndex({ locale }: { locale: Locale }) {
     <>
       <section className="wk-open" aria-labelledby="work-title">
         <div className="wk-open-img">
-          <Image src={workImages.opening} alt={c.openAlt} fill priority sizes="100vw" quality={70} className="object-cover" />
+          <Image src={workImages.opening} alt={c.openAlt} fill priority sizes="100vw" quality={82} className="object-cover" />
         </div>
         <div className="wk-open-txt">
           <p className="t-mono">
@@ -80,7 +80,7 @@ export function WorkIndex({ locale }: { locale: Locale }) {
 
       <section className="wk-behind" aria-labelledby="behind-title">
         <div className="wk-behind-img">
-          <Image src={workImages.behind} alt={c.behind.alt} fill sizes="(min-width: 861px) 55vw, 100vw" quality={70} className="object-cover" />
+          <Image src={workImages.behind} alt={c.behind.alt} fill sizes="(min-width: 861px) 55vw, 100vw" quality={82} className="object-cover" />
           <span className="wk-credit">{c.behind.credit}</span>
         </div>
         <div className="wk-behind-txt">
@@ -215,14 +215,14 @@ export function CaseView({ locale, k }: { locale: Locale; k: Case }) {
         <ul className="snap-x-strip md:hidden" tabIndex={0} aria-label={c.case.stills}>
           {stills.map((s) => (
             <li key={s.src} className="relative aspect-[4/5] bg-ink-2">
-              <Image src={s.src} alt={s.alt} fill sizes="82vw" quality={68} className="object-cover" />
+              <Image src={s.src} alt={s.alt} fill sizes="82vw" quality={82} className="object-cover" />
             </li>
           ))}
         </ul>
         <ul className="wrap hidden grid-flow-dense grid-cols-6 items-start gap-2 md:grid">
           {stills.map((s, j) => (
             <li key={s.src} data-reveal="expose" className={`relative bg-ink-2 ${j % 5 === 0 ? "col-span-4 row-span-2 self-stretch" : "col-span-2 aspect-video"}`}>
-              <Image src={s.src} alt={s.alt} fill sizes={j % 5 === 0 ? "66vw" : "33vw"} quality={68} className="object-cover" />
+              <Image src={s.src} alt={s.alt} fill sizes={j % 5 === 0 ? "66vw" : "33vw"} quality={82} className="object-cover" />
             </li>
           ))}
         </ul>

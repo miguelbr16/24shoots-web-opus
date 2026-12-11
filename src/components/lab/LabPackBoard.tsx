@@ -61,7 +61,7 @@ export function LabPackBoard({ packs, labels }: { packs: BoardPack[]; labels: Bo
         {packs.map((p, k) => (
           <li key={p.slug} className="lb-card" aria-label={`${k + 1} / ${n}`}>
             <div className="lb-photo">
-              <Image src={p.img} alt={p.imgAlt} fill sizes="(min-width: 861px) 30vw, 84vw" quality={72} className="object-cover" />
+              <Image src={p.img} alt={p.imgAlt} fill sizes="(min-width: 861px) 30vw, 84vw" quality={82} className="object-cover" />
               <span className="lb-credit t-mono">{p.credit}</span>
             </div>
             <div className="lb-head">

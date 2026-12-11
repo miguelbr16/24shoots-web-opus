@@ -1,3 +1,5 @@
+import Image from "next/image";
+import "@/components/lab/lab.css";
 import { ContactForm } from "@/components/ContactForm";
 import { t } from "@/content/copy";
 import { href, type Locale } from "@/lib/i18n";
@@ -17,51 +19,66 @@ export const contactMeta = (locale: Locale) =>
 
 export function ContactView({ locale }: { locale: Locale }) {
   const c = t(locale).contactPage;
+  const es = locale === "es";
+  const wa = `https://wa.me/${site.contact.phone.replace("+", "")}`;
   return (
-    <div id="contacto" className="wrap grid-12 gap-y-14 pt-14 pb-20 md:pt-24 md:pb-28">
-      <header className="col-span-12 lg:col-span-5">
-        <h1 className="t-h1">{c.title}</h1>
-        <p className="t-lead mt-6 max-w-[34ch] text-ash">{c.lead}</p>
-        <section aria-labelledby="direct-title" className="mt-12">
-          <h2 id="direct-title" className="t-mono text-ash">
-            {c.directTitle}
-          </h2>
-          <address className="mt-3 not-italic">
-            <a className="link t-h3 block" href={`mailto:${site.contact.email}`}>
-              {site.contact.email}
-            </a>
-            <dl className="mt-6 space-y-3">
-              <div>
-                <dt className="t-mono text-ash">{c.phone}</dt>
-                <dd>
-                  <a className="link" href={`tel:${site.contact.phone}`}>
-                    {site.contact.phoneDisplay}
-                  </a>{" "}
-                  ·{" "}
-                  <a className="link" href={`https://wa.me/${site.contact.phone.replace("+", "")}`} rel="noopener" target="_blank">
+    <>
+      <header className="ld-hero ct-hero">
+        <Image
+          src="/media/imperia-scm/stills/02.jpg"
+          alt={es ? "Cámara de vídeo grabando un evento corporativo" : "Video camera filming a corporate event"}
+          fill
+          priority
+          sizes="100vw"
+          quality={82}
+          className="object-cover"
+        />
+        <div className="ld-hero-in wrap">
+          <p className="t-mono text-rec">24SHOOTS / {t(locale).nav.contact}</p>
+          <h1 className="t-credit">{c.title}</h1>
+          <p className="t-lead">{c.lead}</p>
+        </div>
+      </header>
+
+      <section id="contacto" className="lb-sec on-paper ct-sec">
+        <div className="wrap ct-grid2">
+          <aside className="ct-info" aria-labelledby="ct-direct-t">
+            <h2 id="ct-direct-t" className="t-mono">
+              {c.directTitle}
+            </h2>
+            <address className="not-italic">
+              <a className="ct-mail2" href={`mailto:${site.contact.email}`}>
+                {site.contact.email}
+              </a>
+              <p className="ct-row2">
+                <span className="t-mono">{c.phone}</span>
+                <span>
+                  <a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a> ·{" "}
+                  <a href={wa} rel="noopener" target="_blank">
                     WhatsApp
                   </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="t-mono text-ash">Instagram</dt>
-                <dd>
-                  <a className="link" href={site.contact.instagram} rel="me noopener" target="_blank">
+                </span>
+              </p>
+              <p className="ct-row2">
+                <span className="t-mono">Instagram</span>
+                <span>
+                  <a href={site.contact.instagram} rel="me noopener" target="_blank">
                     {site.contact.instagramHandle}
                   </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="t-mono text-ash">{c.based}</dt>
-                <dd>{site.city[locale]}</dd>
-              </div>
-            </dl>
-          </address>
-        </section>
-      </header>
-      <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-        <ContactForm locale={locale} idPrefix="contact" />
-      </div>
-    </div>
+                </span>
+              </p>
+              <p className="ct-row2">
+                <span className="t-mono">{c.based}</span>
+                <span>{site.city[locale]}</span>
+              </p>
+            </address>
+          </aside>
+          <div className="ct-card">
+            <h2 className="t-credit ct-card-t">{es ? "Pedir presupuesto" : "Request a quote"}</h2>
+            <ContactForm locale={locale} idPrefix="contact" />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -260,3 +260,25 @@
   .ct-grid{grid-template-columns:minmax(0,1fr);display:flex;flex-direction:column-reverse;align-items:stretch;gap:1.4rem}
   .ct-hero{min-height:20rem}
 }
+
+/* Contacto definitivo: info sobre crema + tarjeta oscura con el formulario */
+.ct-grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.4rem,4vw,3.5rem);align-items:start}
+.ct-info h2{color:var(--color-soot);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.ct-mail2{display:block;margin-top:.8rem;font-size:clamp(1.6rem,1rem + 1.4vw,2.4rem);font-weight:500;letter-spacing:-.02em;line-height:1.05;color:var(--color-ink);overflow-wrap:anywhere;border-bottom:2px solid var(--color-rec);width:fit-content;max-width:100%}
+.ct-mail2:hover{color:var(--color-rec-deep)}
+.ct-row2{display:flex;flex-direction:column;gap:.2rem;padding-block:1rem;border-top:1px solid rgb(14 13 12/.16);font-size:1.15rem;color:var(--color-ink)}
+.ct-row2:first-of-type{margin-top:1.6rem}
+.ct-row2 .t-mono{color:var(--color-soot);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.ct-row2 a{border-bottom:1px solid rgb(14 13 12/.4)}
+.ct-row2 a:hover{color:var(--color-rec-deep);border-color:var(--color-rec-deep)}
+.ct-card{background:var(--color-ink);color:var(--color-bone);border-radius:1.3rem;padding:clamp(1.4rem,3vw,2.6rem)}
+.ct-card-t{font-size:clamp(2.2rem,1rem + 3vw,3.4rem);line-height:.9;margin-bottom:1.4rem}
+.ct-card .field input,.ct-card .field textarea{background:rgb(238 232 223/.06);border:1px solid rgb(238 232 223/.22);border-radius:.8rem;padding:.85rem 1rem;color:var(--color-bone)}
+.ct-card .field input:focus,.ct-card .field textarea:focus{border-color:var(--color-rec);box-shadow:0 0 0 3px rgb(232 131 58/.35);outline:0}
+.ct-card .field[data-invalid="true"] input,.ct-card .field[data-invalid="true"] textarea{border-color:var(--color-rec);background:rgb(232 131 58/.12)}
+.ct-card .field label{margin-bottom:.45rem}
+.ct-card .chip span{border-color:rgb(238 232 223/.3)}
+.ct-card .chip input:checked + span{background:var(--color-rec);color:var(--color-ink);border-color:var(--color-rec)}
+.ct-card form>p.t-mono{display:inline-flex;align-items:center;gap:.7rem;background:rgb(238 232 223/.1);border-radius:999px;padding:.55rem 1rem}
+.ct-card [role="status"]{border-radius:1.1rem;border:1px solid var(--color-rec);padding:clamp(1.2rem,3vw,2rem)}
+@media (max-width:900px){.ct-grid2{grid-template-columns:minmax(0,1fr)}}

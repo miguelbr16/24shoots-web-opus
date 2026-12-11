@@ -27,7 +27,7 @@ export function FilmPlayer({ src, poster, title, playLabel, duration }: { src: s
         />
       ) : (
         <button type="button" onClick={() => setOn(true)} className="group absolute inset-0 block size-full cursor-pointer text-left">
-          <Image src={poster} alt="" fill priority sizes="(min-width: 1760px) 1700px, 100vw" quality={72} className="expose object-cover" />
+          <Image src={poster} alt="" fill priority sizes="(min-width: 1760px) 1700px, 100vw" quality={82} className="expose object-cover" />
           <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" aria-hidden />
           <span className="absolute bottom-0 left-0 flex items-center gap-4 p-[var(--gutter)] md:p-8">
             <span className="flex size-14 items-center justify-center rounded-full border border-bone/70 transition-colors group-hover:border-rec group-hover:bg-rec group-hover:text-ink md:size-20" aria-hidden>

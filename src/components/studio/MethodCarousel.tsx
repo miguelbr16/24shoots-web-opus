@@ -42,8 +42,7 @@ export function MethodCarousel({ steps, labels }: { steps: MethodStep[]; labels:
           <li key={s.k} aria-label={`${k + 1} / ${n}`}>
             <article className="sd-step">
               <div className="sd-step-img">
-                <Image src={s.img} alt="" fill sizes="(min-width: 1100px) 24vw, (min-width: 861px) 46vw, 92vw" quality={70} className="object-cover" />
-                <span className="sd-ref">{labels.ref}</span>
+                <Image src={s.img} alt="" fill sizes="(min-width: 1100px) 24vw, (min-width: 861px) 46vw, 92vw" quality={82} className="object-cover" />
               </div>
               <div className="sd-step-txt">
                 <span className="sd-step-n" aria-hidden>
