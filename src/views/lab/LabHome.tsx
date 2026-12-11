@@ -375,7 +375,10 @@ export function LabHomeD({ locale, lab = true }: { locale: Locale; lab?: boolean
         <Image src="/media/imperia-scm/stills/02.jpg" alt="Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano" fill sizes="100vw" quality={82} className="hm-hero-m object-cover" />
         <div className="ld-hero-in wrap">
           <p className="t-mono hm-kicker">{D.q1}</p>
-          <h1 className="t-credit">{T.h1}</h1>
+          <h1 className="t-credit">
+            Tu marca tiene <br className="hm-br" />
+            algo que contar.
+          </h1>
           <p className="t-lead">{T.lead}</p>
           <p className="hm-tag">{s.open.p3a} {s.open.p3b}</p>
           <div className="hm-ctas">
