@@ -41,6 +41,7 @@ export function WhatsApp({ locale }: { locale: Locale }) {
   const c = copy[locale];
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [away, setAway] = useState(false);
   const panelId = useId();
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -52,6 +53,21 @@ export function WhatsApp({ locale }: { locale: Locale }) {
     const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting), { threshold: 0.2 });
     io.observe(offer);
     return () => io.disconnect();
+  }, []);
+
+  // Phones: it steps aside while scrolling down (it would cover text) and comes back on scrolling up or near the top.
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (!mq.matches || y < 240) setAway(false);
+      else if (y > last + 6) setAway(true);
+      else if (y < last - 6) setAway(false);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -74,7 +90,7 @@ export function WhatsApp({ locale }: { locale: Locale }) {
   }, [open]);
 
   return (
-    <div ref={root} data-whatsapp className={`fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 transition-opacity duration-300 md:bottom-6 md:right-6 ${hidden && !open ? "pointer-events-none opacity-0" : "opacity-100"}`} inert={hidden && !open ? true : undefined}>
+    <div ref={root} data-whatsapp className={`fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 transition-opacity duration-300 md:bottom-6 md:right-6 ${(hidden || away) && !open ? "pointer-events-none opacity-0" : "opacity-100"}`} inert={(hidden || away) && !open ? true : undefined}>
       {open && (
         <div id={panelId} role="dialog" aria-label={c.title} className="w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-bone/15 bg-ink-2 p-4 text-bone shadow-[0_12px_40px_rgba(0,0,0,.5)]">
           <p className="font-medium">{c.title}</p>

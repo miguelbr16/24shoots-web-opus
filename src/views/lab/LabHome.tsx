@@ -371,9 +371,10 @@ export function LabHomeD({ locale, lab = true }: { locale: Locale; lab?: boolean
     <>
       {/* 1 · ATRAER + ENTENDER — ¿Qué hacéis? */}
       <header className="ld-hero hm-hero">
-        <Image src="/media/home/hero-wide.jpg" alt="Montaje de proyectos reales: Oceans Social Club, Alex Navarro y Physem VLC" fill priority sizes="100vw" quality={82} className="object-cover" />
+        <Image src="/media/home/hero-wide.jpg" alt="Montaje de proyectos reales: Oceans Social Club, Alex Navarro y Physem VLC" fill priority sizes="100vw" quality={82} className="hm-hero-d object-cover" />
+        <Image src="/media/imperia-scm/stills/02.jpg" alt="Cámara de 24SHOOTS grabando un evento: en el monitor se ve el plano" fill sizes="100vw" quality={82} className="hm-hero-m object-cover" />
         <div className="ld-hero-in wrap">
-          <p className="t-mono text-rec">{D.q1}</p>
+          <p className="t-mono hm-kicker">{D.q1}</p>
           <h1 className="t-credit">{T.h1}</h1>
           <p className="t-lead">{T.lead}</p>
           <p className="hm-tag">{s.open.p3a} {s.open.p3b}</p>

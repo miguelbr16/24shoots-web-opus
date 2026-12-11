@@ -364,9 +364,9 @@
 /* Home D */
 .hm-tag{font-size:clamp(1.2rem,1rem + .8vw,1.7rem);color:var(--color-rec);font-variation-settings:"wdth" 80;font-weight:600}
 .hm-problem{background:var(--color-ink);color:var(--color-bone);padding-block:clamp(2rem,4vw,3.4rem);border-top:1px solid rgb(238 232 223/.12)}
-.hm-problem .wrap{display:flex;flex-direction:column;gap:1.1rem;align-items:flex-start}
+.hm-problem .wrap{display:flex;flex-direction:column;gap:1.1rem;align-items:center;text-align:center}
 .hm-problem-t{font-size:clamp(2rem,1rem + 2.6vw,3.6rem);line-height:.95}
-.hm-problem ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;color:var(--color-ash);font-size:1.15rem}
+.hm-problem ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.4rem;color:var(--color-ash);font-size:1.15rem}
 .hm-problem li{text-decoration:line-through;text-decoration-color:var(--color-rec);text-decoration-thickness:2px}
 .hm-reel{display:block;margin-bottom:clamp(1rem,2vw,1.6rem)}
 .hm-reel .wk-reel-media{border-radius:1.1rem}
@@ -401,5 +401,29 @@
 .hm-white .hm-h2{color:var(--color-ink)}
 
 .hm-problem.hm-pap{padding-bottom:clamp(2.6rem,5vw,4.4rem)}
-.hm-problem-t{max-width:34ch}
+.hm-problem-t{max-width:none}
 .hm-problem ul{font-size:clamp(1.05rem,.9rem + .5vw,1.35rem)}
+
+/* Home D · móvil */
+.hm-hero-m{display:none}
+.hm-kicker{color:var(--color-rec)}
+@media(max-width:860px){
+  .hm-hero-d{display:none}
+  .hm-hero-m{display:block;object-position:42% 50%}
+  .hm-kicker{display:inline-block;background:rgb(14 13 12/.72);padding:.35rem .6rem;border-radius:.4rem;color:var(--color-rec)}
+  .hm-hero{min-height:34rem}
+  .hm-problem.hm-pap{padding-block:2rem 2.4rem}
+  .hm-problem-t{font-size:1.9rem}
+  .hm-pap-deck{padding-bottom:2rem}
+  .hm-work{padding-block:2.2rem}
+  .hm-convert-d{padding-block:2.2rem}
+  .hm-d-grid>div:first-child{display:contents}
+  .hm-d-grid{display:flex;flex-direction:column;gap:1.1rem}
+  .hm-d-grid>div:first-child>.t-mono{order:1}
+  .hm-d-grid>div:first-child>h2{order:2;font-size:2.8rem;max-width:none}
+  .hm-d-grid>div:first-child>.hm-convert-p{order:3;margin-top:0}
+  .ct-card{order:4;padding:1.2rem}
+  .hm-d-grid>div:first-child>.hm-next{order:5;margin:.6rem 0 0}
+  .hm-d-grid>div:first-child>.hm-convert-mail{order:6;align-self:flex-start}
+  .ct-card .field{margin-bottom:.9rem}
+}
