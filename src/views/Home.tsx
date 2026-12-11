@@ -12,7 +12,7 @@ import { newClients, story } from "@/content/story";
 import { href, serviceSlugs, type Locale } from "@/lib/i18n";
 import { img, preloadPosters } from "@/lib/media";
 import { pageMetadata } from "@/lib/seo";
-import { LabHomeD } from "@/views/lab/LabHome";
+import { HomeFunnel } from "@/views/HomeFunnel";
 import { site } from "@/lib/site";
 
 export const homeMeta = (locale: Locale) =>
@@ -315,8 +315,8 @@ export function HomeStory({ locale }: { locale: Locale }) {
 
 /**
  * Home: complete commercial funnel (proposal D). The previous storytelling home is kept as HomeStory
- * (English locale for now, because the new funnel copy only exists in Spanish, and /lab/home-actual).
+ * (English locale for now, because the new funnel copy only exists in Spanish).
  */
 export function Home({ locale }: { locale: Locale }) {
-  return locale === "es" ? <LabHomeD locale={locale} lab={false} /> : <HomeStory locale={locale} />;
+  return locale === "es" ? <HomeFunnel locale={locale} /> : <HomeStory locale={locale} />;
 }

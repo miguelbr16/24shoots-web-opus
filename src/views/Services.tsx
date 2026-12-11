@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LabServicesB } from "@/views/lab/LabServicesB";
+import { ServicesDeck } from "@/views/ServicesDeck";
 import { CaseRow } from "@/components/CaseRow";
 import { ClosingBlock } from "@/components/ClosingBlock";
 import { services, type Service } from "@/content/services";
@@ -20,7 +20,7 @@ export const servicesMeta = (locale: Locale) =>
   });
 
 /** Services index: three photographic cards whose quote button preselects the area in the contact form. */
-export const ServicesView = ({ locale }: { locale: Locale }) => <LabServicesB locale={locale} />;
+export const ServicesView = ({ locale }: { locale: Locale }) => <ServicesDeck locale={locale} />;
 
 export const serviceMeta = (locale: Locale, s: Service) =>
   pageMetadata({

@@ -10,7 +10,7 @@ export type DeckPack = { slug: string; name: string; desc: string; img: string; 
  * Three photographic cards with their own "Pedir presupuesto" button (→ contact form with ?pack=<slug>).
  * Desktop: three equal columns. Mobile: one card in focus with the next one peeking, touch swipe, three dots.
  */
-export function LabPackDeck({ packs, label, ctaLabel, dotsLabel }: { packs: DeckPack[]; label: string; ctaLabel: string; dotsLabel: string }) {
+export function PackDeck({ packs, label, ctaLabel, dotsLabel }: { packs: DeckPack[]; label: string; ctaLabel: string; dotsLabel: string }) {
   const ref = useRef<HTMLUListElement>(null);
   const [i, setI] = useState(0);
   const n = packs.length;

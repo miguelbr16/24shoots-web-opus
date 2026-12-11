@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { href, type Locale } from "@/lib/i18n";
-import { LabPacksC } from "@/views/lab/LabPacksC";
+import { PacksDeck } from "@/views/PacksDeck";
 
 const copy = {
   es: {
@@ -17,4 +17,4 @@ export const packsMeta = (locale: Locale) =>
   pageMetadata({ locale, title: copy[locale].title, description: copy[locale].meta, paths: { es: href.page("es", "packs"), en: href.page("en", "packs") } });
 
 /** Packs page: three photographic cards, one comparison, quote buttons that preselect the pack. */
-export const PacksView = ({ locale }: { locale: Locale }) => <LabPacksC locale={locale} />;
+export const PacksView = ({ locale }: { locale: Locale }) => <PacksDeck locale={locale} />;

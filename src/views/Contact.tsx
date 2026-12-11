@@ -1,5 +1,5 @@
 import Image from "next/image";
-import "@/components/lab/lab.css";
+import "@/components/sections/sections.css";
 import { ContactForm } from "@/components/ContactForm";
 import { t } from "@/content/copy";
 import { href, type Locale } from "@/lib/i18n";

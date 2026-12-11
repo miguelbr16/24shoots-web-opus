@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import "@/components/lab/lab.css";
-import { LabPackDeck, type DeckPack } from "@/components/lab/LabPackDeck";
-import { Pend } from "@/views/lab/LabPacks";
+import "@/components/sections/sections.css";
+import { PackDeck, type DeckPack } from "@/components/sections/PackDeck";
+import { Pend } from "@/components/sections/Pend";
 import { services } from "@/content/services";
 import { href, serviceSlugs, type Locale } from "@/lib/i18n";
 
-/** Text written for this lab version; each block carries the PENDIENTE tag on screen. */
+/** Text written for this page; each block carries the PENDIENTE tag on screen. */
 const NEW = {
   lead: "Tres áreas de trabajo. En todas, la misma idea: que la imagen sirva para comunicar algo concreto.",
   gets: "Qué se entrega",
@@ -38,7 +38,7 @@ export function serviceDeck(locale: Locale): DeckPack[] {
   });
 }
 
-export function LabServicesB({ locale }: { locale: Locale }) {
+export function ServicesDeck({ locale }: { locale: Locale }) {
   const contact = href.page(locale, "contact");
   const deck = serviceDeck(locale);
   return (
@@ -55,7 +55,7 @@ export function LabServicesB({ locale }: { locale: Locale }) {
 
       <section className="ld-deck" aria-label="Servicios">
         <div className="wrap">
-          <LabPackDeck packs={deck} label="Servicios" ctaLabel="Pedir presupuesto" dotsLabel="Elegir servicio" />
+          <PackDeck packs={deck} label="Servicios" ctaLabel="Pedir presupuesto" dotsLabel="Elegir servicio" />
           <p className="lb-note t-mono" style={{ color: "var(--color-ash)" }}>
             {NEW.note} <Pend />
           </p>
