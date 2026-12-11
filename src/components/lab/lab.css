@@ -389,3 +389,13 @@
 .hm-reel.wk-reel-in{grid-template-columns:minmax(0,1fr)}
 .hm-convert .ct-card .t-mono{color:var(--color-ash);opacity:1;font-size:inherit;letter-spacing:inherit}
 .hm-convert .ct-card .text-rec{color:var(--color-rec)}
+
+/* Home D en claro: crema entre las secciones oscuras */
+.hm-pap{background:var(--color-paper);color:var(--color-ink);border-top:0}
+.hm-pap .hm-problem-t{color:var(--color-ink)}
+.hm-pap.hm-problem ul{color:var(--color-soot)}
+.hm-pap-deck{padding-top:clamp(.5rem,1.5vw,1.2rem)}
+.hm-pap-deck .ld-card{box-shadow:0 18px 40px -22px rgb(14 13 12/.55)}
+.hm-pap-deck .lb-note{color:var(--color-soot)}
+.hm-white{background:#f8f5ef;color:var(--color-ink)}
+.hm-white .hm-h2{color:var(--color-ink)}

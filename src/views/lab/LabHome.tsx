@@ -389,7 +389,7 @@ export function LabHomeD({ locale }: { locale: Locale }) {
         </div>
       </header>
 
-      <section className="hm-problem" aria-label={s.problem.title}>
+      <section className="hm-problem on-paper hm-pap" aria-label={s.problem.title}>
         <div className="wrap">
           <p className="hm-problem-t t-credit">{s.problem.title}</p>
           <ul>
@@ -401,10 +401,10 @@ export function LabHomeD({ locale }: { locale: Locale }) {
       </section>
 
       {/* 2 · IDENTIFICAR — ¿Podéis ayudarme? */}
-      <section className="ld-deck" aria-labelledby="hmd-need">
+      <section className="ld-deck on-paper hm-pap hm-pap-deck" aria-labelledby="hmd-need">
         <div className="wrap">
-          <p className="t-mono text-rec">{D.q2}</p>
-          <h2 id="hmd-need" className="t-credit hm-h2 hm-light">
+          <p className="t-mono text-rec-deep">{D.q2}</p>
+          <h2 id="hmd-need" className="t-credit hm-h2">
             {D.q2t}
           </h2>
           <LabPackDeck packs={serviceDeck(locale)} label={D.q2t} ctaLabel="Pedir presupuesto" dotsLabel="Elegir servicio" />
@@ -412,9 +412,9 @@ export function LabHomeD({ locale }: { locale: Locale }) {
       </section>
 
       {/* 3 · DESCUBRIR — ¿Habéis hecho algo parecido? */}
-      <section className="hm-work" aria-labelledby="hmd-proof">
+      <section className="hm-work hm-white" aria-labelledby="hmd-proof">
         <div className="wrap">
-          <p className="t-mono text-rec">{D.q3}</p>
+          <p className="t-mono text-rec-deep">{D.q3}</p>
           <h2 id="hmd-proof" className="t-credit hm-h2">
             {D.q3t}
           </h2>
@@ -437,7 +437,7 @@ export function LabHomeD({ locale }: { locale: Locale }) {
               );
             })}
           </ul>
-          <Link href={href.page(locale, "work")} className="cta-slab cta-slab--ghost hm-all">
+          <Link href={href.page(locale, "work")} className="cta-slab cta-slab--ink hm-all">
             <span>{C.proofMore}</span>
             <span aria-hidden>→</span>
           </Link>
