@@ -241,3 +241,7 @@
   .md-dots button[aria-current="true"]{background:var(--color-rec-deep);border-color:var(--color-rec-deep);width:1.6rem}
 }
 @media(prefers-reduced-motion:reduce){.md-dot{transition:none}}
+
+.wk-reel.on-paper{border-block:0}
+.wk-reel .wk-p{color:var(--color-soot)}
+.wk-reel .wk-reel-media{border-radius:1.1rem}

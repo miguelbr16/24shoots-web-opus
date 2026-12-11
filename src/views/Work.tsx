@@ -65,10 +65,10 @@ export function WorkIndex({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="wk-sec wk-reel" aria-labelledby="reel-title">
+      <section className="wk-sec wk-reel on-paper" aria-labelledby="reel-title">
         <div className="wrap wk-reel-in">
           <div>
-            <p className="t-mono text-rec">{c.reel.kicker}</p>
+            <p className="t-mono text-rec-deep">{c.reel.kicker}</p>
             <h2 id="reel-title" className="t-credit">
               {c.reel.title}
             </h2>
