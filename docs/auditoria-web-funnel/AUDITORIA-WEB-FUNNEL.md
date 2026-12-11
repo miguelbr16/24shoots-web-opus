@@ -133,6 +133,54 @@ No existe nada de esto hoy:
 15. Anuncios de búsqueda local y retargeting, con consentimiento de cookies.
 16. Circuito de post-venta con petición de reseña y propuesta de continuidad.
 
+## 6b. KPI por fase y cómo se registran cada mes
+
+Hay decenas de KPI posibles. Para un estudio pequeño conviene **pocos, accionables y que alguien mire de verdad**. Los del curso, colocados en el embudo:
+
+| Fase | KPI | Qué responde | Dónde se saca | Estado hoy |
+|---|---|---|---|---|
+| Atraer | Tráfico web (visitas) | ¿Nos encuentra gente? | Cloudflare Web Analytics | Activo (vista previa) |
+| Atraer | Tráfico de referencia / origen | ¿De dónde llegan: Google, Instagram, otras webs? | Cloudflare Web Analytics (referrers) | Activo |
+| Atraer | Menciones en redes | ¿Hablan de la marca? | Instagram (manual) | Manual |
+| Atraer | Me gusta, comentarios, compartidos | ¿Funciona el contenido social? | Estadísticas de Instagram | Manual |
+| Interesar | Duración de la visita y rebote | ¿Leen o se van? | Cloudflare (visitas y rebote; tiempo no exacto) | Parcial |
+| Interesar | Proporción de clics (CTR) en «Pedir presupuesto» y «Ver trabajo» | ¿El mensaje empuja a avanzar? | Requiere registrar clics | Pendiente |
+| Convencer | Visualizaciones y duración del vídeo | ¿Ven el showreel y los casos? | Requiere alojar las películas y medir | Pendiente |
+| Convertir | Contactos recibidos (envíos del formulario) | ¿Cuánta gente pide presupuesto? | Visitas a `/gracias` + correos recibidos | Listo al activar Resend |
+| Convertir | Mensajes directos, WhatsApp y llamadas | Contactos por otras vías | WhatsApp y teléfono (manual) | Manual |
+| Convertir | Tasa de conversión (contactos ÷ visitas) | ¿La web convierte? | Cálculo mensual | Calculable |
+| Convertir | Ventas (presupuestos cerrados) | ¿Se convierte en dinero? | Hoja de seguimiento propia | Manual |
+| Fidelizar | Comentarios de clientes y repetición | ¿Vuelven o recomiendan? | Hoja de seguimiento, mensaje a clientes | Manual |
+| Fidelizar | Seguidores e interacciones | ¿Crece la relación? | Estadísticas de Instagram | Manual |
+
+Para cambiar sentimientos y creencias sobre la marca, los KPI útiles son comentarios, menciones y respuesta de los clientes; la web sola no los mide.
+
+### Qué mirar primero (5 KPI)
+1. Visitas por origen.
+2. Contactos enviados y tasa de conversión (visitas a `/gracias` ÷ visitas totales).
+3. Clics en WhatsApp y llamadas.
+4. Presupuestos enviados y cerrados.
+5. Clientes que repiten o recomiendan.
+
+### Cómo se registran periódicamente
+| Ritmo | Qué se hace | Tiempo | Quién |
+|---|---|---|---|
+| **Semanal** | Mirar en Cloudflare: visitas, origen y páginas más vistas. Apuntar los contactos nuevos en la hoja de seguimiento (de dónde vinieron). | 10 min | Equipo 24SHOOTS |
+| **Mensual** | Rellenar la fila del mes (tabla de abajo): web, redes, contactos, presupuestos, ventas. Escribir 3 líneas: qué funcionó, qué no, qué probamos el mes siguiente. | 30–45 min | Equipo 24SHOOTS (con ayuda para el informe) |
+| **Trimestral** | Revisar objetivos, retirar KPI que no sirven y añadir los que falten. | 1 h | Dirección |
+
+**Hoja de seguimiento mensual** (una fila por mes; puede ser una hoja de cálculo compartida):
+
+| Mes | Visitas | Origen principal | Contactos (formulario) | WhatsApp/llamadas | Conversión | Presupuestos enviados | Cerrados | Ventas (€) | Clientes que repiten | Notas |
+|---|---|---|---|---|---|---|---|---|---|---|
+| (ejemplo) | | | | | | | | | | |
+
+Reglas para que se mantenga en el tiempo:
+- Una sola hoja, un solo responsable y un día fijo del mes.
+- Cada contacto nuevo se apunta con su origen (Google, Instagram, recomendación, otro). Sin esto no se sabe qué canal vende.
+- No añadir KPI nuevos hasta que los cinco principales se rellenen tres meses seguidos.
+- Mejoras que automatizarían esto (siguiente fase): registrar clics en botones y llamadas, guardar el origen del contacto en el correo del formulario y enviar un resumen mensual automático.
+
 ## 7. Qué NO se ha podido comprobar (límites de esta auditoría)
 - Posición real en Google, tráfico, competidores y palabras clave con volumen: la web no está indexada, así que no hay datos reales. Las búsquedas sugeridas son hipótesis a validar con una herramienta de palabras clave.
 - Rendimiento medido por Lighthouse o datos de usuarios reales (Core Web Vitals): las cifras de peso y tiempo son de una prueba local y de carga única.
