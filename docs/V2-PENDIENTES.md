@@ -115,6 +115,12 @@ Plan:
 - **Servicios por dentro:** cómo se cuenta cada bloque (los tres bloques y el botón de volver ya están).
 - **Estudio:** darle una vuelta.
 
+## Pendiente de hacer a mano (Miguel)
+
+- **Borrar en GitHub** (el servidor no deja hacerlo desde la sesión; GitHub permite restaurarlas): `claude/lab-comparison`, `claude/packs-servicios`, `claude/confident-galileo-rgun26`, `cursor/master-spec-v2-bb00` y `cursor/v2-prep-bb00`. Dejar `main` y `claude/lab-packs-servicios`.
+- **Cloudflare:** token de Web Analytics (`NEXT_PUBLIC_CF_BEACON_TOKEN`), y comprobar el dominio de correo en Resend (clave `RESEND_API_KEY`).
+- Aprobar el texto del correo automático al cliente (`src/app/api/contact/route.ts`).
+
 ## Avisos
 
 - La web V1 en producción muestra `hola@24shootsmedia.com`, que no existe (NXDOMAIN): los correos que reciba se pierden. No se ha tocado producción.

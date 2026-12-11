@@ -9,6 +9,7 @@ export const runtime = "nodejs";
  * Required env: RESEND_API_KEY. Optional: CONTACT_TO (default info@24shoots.es),
  * CONTACT_FROM (default "24SHOOTS web <web@24shoots.es>", domain must be verified in Resend),
  * CONTACT_DRY_RUN=1 (local testing only: logs instead of sending).
+ * CONTACT_AUTOREPLY=0 turns off the automatic acknowledgement to the visitor.
  */
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -68,6 +69,35 @@ async function deliver(input: ContactInput) {
   return { ok: true as const };
 }
 
+/**
+ * Automatic acknowledgement to the visitor. TEXT PENDING CLIENT APPROVAL.
+ * It never repeats the visitor's message (so the endpoint cannot be used to send arbitrary text to a third party)
+ * and a failure here never fails the enquiry itself.
+ */
+async function acknowledge(input: ContactInput) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key || process.env.CONTACT_AUTOREPLY === "0") return;
+  const from = process.env.CONTACT_FROM || "24SHOOTS web <web@24shoots.es>";
+  const en = input.locale === "en";
+  const first = input.name.split(/\s+/)[0];
+  const subject = en ? "We have received your message · 24SHOOTS" : "Hemos recibido tu mensaje · 24SHOOTS";
+  const lines = en
+    ? [`Hi ${first},`, "Thanks for telling us about your project. We have received your message and a person from the team will reply to you.", "If you want to add anything, just reply to this email or write to info@24shoots.es.", "24SHOOTS · Creative studio for content and visual communication for brands"]
+    : [`Hola ${first},`, "Gracias por contarnos tu proyecto. Hemos recibido tu mensaje y te responderá una persona del equipo.", "Si quieres añadir algo, responde a este correo o escribe a info@24shoots.es.", "24SHOOTS · Estudio creativo de contenido y comunicación visual para marcas"];
+  const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#0e0d0c">${lines.map((l) => `<p>${esc(l)}</p>`).join("")}</div>`;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [input.email], reply_to: site.contact.email, subject, text: lines.join("\n\n"), html }),
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!res.ok) console.error("[contact] autoreply error", res.status);
+  } catch (err) {
+    console.error("[contact] autoreply failed", err);
+  }
+}
+
 export async function POST(req: NextRequest) {
   const isJson = (req.headers.get("content-type") || "").includes("application/json");
   const origin = req.headers.get("origin");
@@ -113,6 +143,7 @@ export async function POST(req: NextRequest) {
   try {
     const result = await deliver(input);
     if (!result.ok) return isJson ? NextResponse.json(result, { status: 503 }) : back(false);
+    await acknowledge(input);
     return isJson ? NextResponse.json({ ok: true }) : back(true);
   } catch (err) {
     console.error("[contact] delivery failed", err);
