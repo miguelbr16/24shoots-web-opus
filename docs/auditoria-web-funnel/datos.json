@@ -1,0 +1,1246 @@
+[
+ {
+  "dev": "d",
+  "name": "home",
+  "url": "/",
+  "status": null,
+  "frames": 8,
+  "loadMs": 322,
+  "title": "24SHOOTS — Estudio creativo de contenido y comunicación visual para marcas · Valencia",
+  "desc": "Estudio de contenido en Valencia: estrategia, vídeo, foto y redes para marcas, negocios y personas. Lo pensamos, lo grabamos y lo hacemos funcionar.",
+  "canon": "https://24shoots.es/",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "24SHOOTS — Estudio creativo de contenido y comunicación visual para marcas · Valencia",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Estudio de contenido en Valencia: estrategia, vídeo, foto y redes para marcas, negocios y personas. Lo pensamos, lo grabamos y lo hacemos funcionar."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Tu marca tiene algo que contar."
+  ],
+  "h2": 4,
+  "forms": 1,
+  "ctas": 7,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 13,
+  "noalt": 0,
+  "words": 403,
+  "links": 42,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 6012,
+  "transferKB": 669,
+  "reqs": 69,
+  "dcl": 223,
+  "load": 319
+ },
+ {
+  "dev": "d",
+  "name": "trabajo",
+  "url": "/trabajo",
+  "status": null,
+  "frames": 6,
+  "loadMs": 72,
+  "title": "Trabajo — 24SHOOTS",
+  "desc": "Proyectos de 24SHOOTS para Huhtamaki, Generalitat Valenciana, Ajuntament de València, Ajuntament de Manises e Imperia SCM: películas de eventos corporativos e institucionales.",
+  "canon": "https://24shoots.es/trabajo",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Trabajo — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Proyectos de 24SHOOTS para Huhtamaki, Generalitat Valenciana, Ajuntament de València, Ajuntament de Manises e Imperia SCM: películas de eventos corporativos e institucionales."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Trabajo"
+  ],
+  "h2": 3,
+  "forms": 0,
+  "ctas": 4,
+  "mailto": 5,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 11,
+  "noalt": 0,
+  "words": 248,
+  "links": 37,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 3842,
+  "transferKB": 448,
+  "reqs": 64,
+  "dcl": 55,
+  "load": 69
+ },
+ {
+  "dev": "d",
+  "name": "caso-huhtamaki",
+  "url": "/trabajo/huhtamaki-50",
+  "status": null,
+  "frames": 6,
+  "loadMs": 2057,
+  "title": "Huhtamaki · 50 aniversario — 24SHOOTS",
+  "desc": "Huhtamaki celebró sus cincuenta años en sus propias instalaciones: discursos, brindis, arroz, música en directo y una foto de grupo con la fachada de fondo.…",
+  "canon": "https://24shoots.es/trabajo/huhtamaki-50",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Huhtamaki · 50 aniversario — 24SHOOTS",
+   "image": "https://24shoots.es/og/huhtamaki-50.jpg",
+   "desc": "Huhtamaki celebró sus cincuenta años en sus propias instalaciones: discursos, brindis, arroz, música en directo y una foto de grupo con la fachada de fondo.…"
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph",
+   "graph"
+  ],
+  "h1": [
+   "Huhtamaki 50 aniversario"
+  ],
+  "h2": 3,
+  "forms": 0,
+  "ctas": 4,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 20,
+  "noalt": 0,
+  "words": 177,
+  "links": 32,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 4487,
+  "transferKB": 351,
+  "reqs": 57,
+  "dcl": 33,
+  "load": 2051
+ },
+ {
+  "dev": "d",
+  "name": "packs",
+  "url": "/packs",
+  "status": null,
+  "frames": 4,
+  "loadMs": 53,
+  "title": "Packs — 24SHOOTS",
+  "desc": "Pack Completo, Pack Audiovisual y Pack Community Management: contenido continuado para marcas, con presupuesto a medida. 24SHOOTS, Valencia.",
+  "canon": "https://24shoots.es/packs",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Packs — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Pack Completo, Pack Audiovisual y Pack Community Management: contenido continuado para marcas, con presupuesto a medida. 24SHOOTS, Valencia."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Packs"
+  ],
+  "h2": 2,
+  "forms": 0,
+  "ctas": 7,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 4,
+  "noalt": 0,
+  "words": 250,
+  "links": 31,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 2583,
+  "transferKB": 217,
+  "reqs": 49,
+  "dcl": 44,
+  "load": 49
+ },
+ {
+  "dev": "d",
+  "name": "servicios",
+  "url": "/servicios",
+  "status": null,
+  "frames": 4,
+  "loadMs": 53,
+  "title": "Servicios — 24SHOOTS",
+  "desc": "Eventos corporativos, contenido de marca y campañas: vídeo y fotografía con dirección creativa y producción propia, desde Valencia.",
+  "canon": "https://24shoots.es/servicios",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Servicios — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Eventos corporativos, contenido de marca y campañas: vídeo y fotografía con dirección creativa y producción propia, desde Valencia."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Servicios"
+  ],
+  "h2": 2,
+  "forms": 0,
+  "ctas": 7,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 4,
+  "noalt": 0,
+  "words": 272,
+  "links": 37,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 2441,
+  "transferKB": 75,
+  "reqs": 55,
+  "dcl": 44,
+  "load": 47
+ },
+ {
+  "dev": "d",
+  "name": "servicio-eventos",
+  "url": "/servicios/eventos-corporativos",
+  "status": null,
+  "frames": 7,
+  "loadMs": 110,
+  "title": "Vídeo y fotografía para eventos corporativos en Valencia — 24SHOOTS",
+  "desc": "Películas de evento, cortes para redes y fotografía para aniversarios, galas, congresos y presentaciones. Estudio creativo en Valencia.",
+  "canon": "https://24shoots.es/servicios/eventos-corporativos",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Vídeo y fotografía para eventos corporativos en Valencia — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Películas de evento, cortes para redes y fotografía para aniversarios, galas, congresos y presentaciones. Estudio creativo en Valencia."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph",
+   "graph"
+  ],
+  "h1": [
+   "Eventos corporativos"
+  ],
+  "h2": 7,
+  "forms": 0,
+  "ctas": 4,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 3,
+  "noalt": 0,
+  "words": 429,
+  "links": 43,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 5088,
+  "transferKB": 1352,
+  "reqs": 60,
+  "dcl": 63,
+  "load": 107
+ },
+ {
+  "dev": "d",
+  "name": "estudio",
+  "url": "/estudio",
+  "status": null,
+  "frames": 5,
+  "loadMs": 54,
+  "title": "Estudio — 24SHOOTS",
+  "desc": "24SHOOTS es un estudio creativo de contenido y comunicación visual con base en Valencia. Trabajamos para marcas, instituciones y agencias de eventos:…",
+  "canon": "https://24shoots.es/estudio",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Estudio — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "24SHOOTS es un estudio creativo de contenido y comunicación visual con base en Valencia. Trabajamos para marcas, instituciones y agencias de eventos:…"
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Estudio"
+  ],
+  "h2": 4,
+  "forms": 0,
+  "ctas": 4,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 9,
+  "noalt": 0,
+  "words": 209,
+  "links": 29,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 3679,
+  "transferKB": 115,
+  "reqs": 51,
+  "dcl": 46,
+  "load": 51
+ },
+ {
+  "dev": "d",
+  "name": "contacto",
+  "url": "/contacto",
+  "status": null,
+  "frames": 3,
+  "loadMs": 34,
+  "title": "Cuéntanos tu proyecto — 24SHOOTS",
+  "desc": "Cuéntanos tu evento, contenido o campaña. Estudio creativo en Valencia. info@24shoots.es",
+  "canon": "https://24shoots.es/contacto",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Cuéntanos tu proyecto — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Cuéntanos tu evento, contenido o campaña. Estudio creativo en Valencia. info@24shoots.es"
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Cuéntanos tu proyecto"
+  ],
+  "h2": 2,
+  "forms": 1,
+  "ctas": 3,
+  "mailto": 3,
+  "tel": 3,
+  "wa": 1,
+  "imgs": 1,
+  "noalt": 0,
+  "words": 149,
+  "links": 32,
+  "social": 2,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 1955,
+  "transferKB": 53,
+  "reqs": 43,
+  "dcl": 26,
+  "load": 30
+ },
+ {
+  "dev": "d",
+  "name": "privacidad",
+  "url": "/privacidad",
+  "status": null,
+  "frames": 3,
+  "loadMs": 27,
+  "title": "Política de privacidad — 24SHOOTS",
+  "desc": "Javier Renovell, NIF 26761401G, [pendiente de completar]. Contacto: info@24shoots.es.",
+  "canon": "https://24shoots.es/privacidad",
+  "robots": "noindex, follow",
+  "og": {
+   "title": "Política de privacidad — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Javier Renovell, NIF 26761401G, [pendiente de completar]. Contacto: info@24shoots.es."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Política de privacidad"
+  ],
+  "h2": 6,
+  "forms": 0,
+  "ctas": 3,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 0,
+  "noalt": 0,
+  "words": 249,
+  "links": 27,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 1868,
+  "transferKB": 53,
+  "reqs": 42,
+  "dcl": 22,
+  "load": 24
+ },
+ {
+  "dev": "d",
+  "name": "aviso-legal",
+  "url": "/aviso-legal",
+  "status": null,
+  "frames": 3,
+  "loadMs": 53,
+  "title": "Aviso legal — 24SHOOTS",
+  "desc": "En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE): titular del sitio, Javier Renove",
+  "canon": "https://24shoots.es/aviso-legal",
+  "robots": "noindex, follow",
+  "og": {
+   "title": "Aviso legal — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE): titular del sitio, Javier Renove"
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Aviso legal"
+  ],
+  "h2": 5,
+  "forms": 0,
+  "ctas": 3,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 0,
+  "noalt": 0,
+  "words": 200,
+  "links": 27,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 1575,
+  "transferKB": 53,
+  "reqs": 42,
+  "dcl": 45,
+  "load": 49
+ },
+ {
+  "dev": "d",
+  "name": "cookies",
+  "url": "/cookies",
+  "status": null,
+  "frames": 2,
+  "loadMs": 37,
+  "title": "Política de cookies — 24SHOOTS",
+  "desc": "Este sitio no instala cookies publicitarias, analíticas ni de terceros. Por eso no te mostramos un banner de consentimiento.",
+  "canon": "https://24shoots.es/cookies",
+  "robots": "noindex, follow",
+  "og": {
+   "title": "Política de cookies — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Este sitio no instala cookies publicitarias, analíticas ni de terceros. Por eso no te mostramos un banner de consentimiento."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Política de cookies"
+  ],
+  "h2": 3,
+  "forms": 0,
+  "ctas": 3,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 0,
+  "noalt": 0,
+  "words": 158,
+  "links": 27,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 1296,
+  "transferKB": 53,
+  "reqs": 42,
+  "dcl": 32,
+  "load": 35
+ },
+ {
+  "dev": "d",
+  "name": "home-en",
+  "url": "/en",
+  "status": null,
+  "frames": 16,
+  "loadMs": 82,
+  "title": "24SHOOTS — Strategy and audiovisual content for brands · Valencia",
+  "desc": "Content studio in Valencia: strategy, film, photo and social media for brands, businesses and people. We think it, we shoot it, we make it work.",
+  "canon": "https://24shoots.es/en",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "24SHOOTS — Strategy and audiovisual content for brands · Valencia",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Content studio in Valencia: strategy, film, photo and social media for brands, businesses and people. We think it, we shoot it, we make it work."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "We think it. We shoot it.We make it work."
+  ],
+  "h2": 7,
+  "forms": 0,
+  "ctas": 5,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 17,
+  "noalt": 0,
+  "words": 895,
+  "links": 48,
+  "social": 5,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 11727,
+  "transferKB": 2465,
+  "reqs": 81,
+  "dcl": 56,
+  "load": 77
+ },
+ {
+  "dev": "d",
+  "name": "404",
+  "url": "/no-existe",
+  "status": null,
+  "frames": 2,
+  "loadMs": 238,
+  "title": "404 — Este plano no existe. — 24SHOOTS",
+  "desc": null,
+  "canon": null,
+  "robots": "index, follow",
+  "og": {
+   "title": null,
+   "image": null,
+   "desc": null
+  },
+  "tw": null,
+  "hreflang": [],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Este plano no existe."
+  ],
+  "h2": 0,
+  "forms": 0,
+  "ctas": 3,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 0,
+  "noalt": 0,
+  "words": 71,
+  "links": 28,
+  "social": 1,
+  "newsletter": false,
+  "sw": 1440,
+  "iw": 1440,
+  "H": 1171,
+  "transferKB": 62,
+  "reqs": 43,
+  "dcl": 162,
+  "load": 226
+ },
+ {
+  "dev": "m",
+  "name": "home",
+  "url": "/",
+  "status": null,
+  "frames": 8,
+  "loadMs": 223,
+  "title": "24SHOOTS — Estudio creativo de contenido y comunicación visual para marcas · Valencia",
+  "desc": "Estudio de contenido en Valencia: estrategia, vídeo, foto y redes para marcas, negocios y personas. Lo pensamos, lo grabamos y lo hacemos funcionar.",
+  "canon": "https://24shoots.es/",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "24SHOOTS — Estudio creativo de contenido y comunicación visual para marcas · Valencia",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Estudio de contenido en Valencia: estrategia, vídeo, foto y redes para marcas, negocios y personas. Lo pensamos, lo grabamos y lo hacemos funcionar."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Tu marca tiene algo que contar."
+  ],
+  "h2": 4,
+  "forms": 1,
+  "ctas": 7,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 13,
+  "noalt": 0,
+  "words": 391,
+  "links": 42,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 5320,
+  "transferKB": 498,
+  "reqs": 61,
+  "dcl": 129,
+  "load": 216
+ },
+ {
+  "dev": "m",
+  "name": "trabajo",
+  "url": "/trabajo",
+  "status": null,
+  "frames": 5,
+  "loadMs": 69,
+  "title": "Trabajo — 24SHOOTS",
+  "desc": "Proyectos de 24SHOOTS para Huhtamaki, Generalitat Valenciana, Ajuntament de València, Ajuntament de Manises e Imperia SCM: películas de eventos corporativos e institucionales.",
+  "canon": "https://24shoots.es/trabajo",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Trabajo — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Proyectos de 24SHOOTS para Huhtamaki, Generalitat Valenciana, Ajuntament de València, Ajuntament de Manises e Imperia SCM: películas de eventos corporativos e institucionales."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Trabajo"
+  ],
+  "h2": 3,
+  "forms": 0,
+  "ctas": 4,
+  "mailto": 5,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 11,
+  "noalt": 0,
+  "words": 217,
+  "links": 37,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 3260,
+  "transferKB": 346,
+  "reqs": 57,
+  "dcl": 51,
+  "load": 65
+ },
+ {
+  "dev": "m",
+  "name": "caso-huhtamaki",
+  "url": "/trabajo/huhtamaki-50",
+  "status": null,
+  "frames": 5,
+  "loadMs": 325,
+  "title": "Huhtamaki · 50 aniversario — 24SHOOTS",
+  "desc": "Huhtamaki celebró sus cincuenta años en sus propias instalaciones: discursos, brindis, arroz, música en directo y una foto de grupo con la fachada de fondo.…",
+  "canon": "https://24shoots.es/trabajo/huhtamaki-50",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Huhtamaki · 50 aniversario — 24SHOOTS",
+   "image": "https://24shoots.es/og/huhtamaki-50.jpg",
+   "desc": "Huhtamaki celebró sus cincuenta años en sus propias instalaciones: discursos, brindis, arroz, música en directo y una foto de grupo con la fachada de fondo.…"
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph",
+   "graph"
+  ],
+  "h1": [
+   "Huhtamaki 50 aniversario"
+  ],
+  "h2": 3,
+  "forms": 0,
+  "ctas": 4,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 20,
+  "noalt": 0,
+  "words": 171,
+  "links": 32,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 3215,
+  "transferKB": 121,
+  "reqs": 53,
+  "dcl": 40,
+  "load": 319
+ },
+ {
+  "dev": "m",
+  "name": "packs",
+  "url": "/packs",
+  "status": null,
+  "frames": 4,
+  "loadMs": 191,
+  "title": "Packs — 24SHOOTS",
+  "desc": "Pack Completo, Pack Audiovisual y Pack Community Management: contenido continuado para marcas, con presupuesto a medida. 24SHOOTS, Valencia.",
+  "canon": "https://24shoots.es/packs",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Packs — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Pack Completo, Pack Audiovisual y Pack Community Management: contenido continuado para marcas, con presupuesto a medida. 24SHOOTS, Valencia."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Packs"
+  ],
+  "h2": 2,
+  "forms": 0,
+  "ctas": 7,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 4,
+  "noalt": 0,
+  "words": 244,
+  "links": 31,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 2594,
+  "transferKB": 103,
+  "reqs": 46,
+  "dcl": 41,
+  "load": 188
+ },
+ {
+  "dev": "m",
+  "name": "servicios",
+  "url": "/servicios",
+  "status": null,
+  "frames": 5,
+  "loadMs": 49,
+  "title": "Servicios — 24SHOOTS",
+  "desc": "Eventos corporativos, contenido de marca y campañas: vídeo y fotografía con dirección creativa y producción propia, desde Valencia.",
+  "canon": "https://24shoots.es/servicios",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Servicios — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Eventos corporativos, contenido de marca y campañas: vídeo y fotografía con dirección creativa y producción propia, desde Valencia."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Servicios"
+  ],
+  "h2": 2,
+  "forms": 0,
+  "ctas": 7,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 4,
+  "noalt": 0,
+  "words": 266,
+  "links": 37,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 2991,
+  "transferKB": 69,
+  "reqs": 52,
+  "dcl": 43,
+  "load": 46
+ },
+ {
+  "dev": "m",
+  "name": "servicio-eventos",
+  "url": "/servicios/eventos-corporativos",
+  "status": null,
+  "frames": 10,
+  "loadMs": 84,
+  "title": "Vídeo y fotografía para eventos corporativos en Valencia — 24SHOOTS",
+  "desc": "Películas de evento, cortes para redes y fotografía para aniversarios, galas, congresos y presentaciones. Estudio creativo en Valencia.",
+  "canon": "https://24shoots.es/servicios/eventos-corporativos",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Vídeo y fotografía para eventos corporativos en Valencia — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Películas de evento, cortes para redes y fotografía para aniversarios, galas, congresos y presentaciones. Estudio creativo en Valencia."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph",
+   "graph"
+  ],
+  "h1": [
+   "Eventos corporativos"
+  ],
+  "h2": 7,
+  "forms": 0,
+  "ctas": 4,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 3,
+  "noalt": 0,
+  "words": 423,
+  "links": 43,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 6607,
+  "transferKB": 1507,
+  "reqs": 56,
+  "dcl": 29,
+  "load": 41
+ },
+ {
+  "dev": "m",
+  "name": "estudio",
+  "url": "/estudio",
+  "status": null,
+  "frames": 5,
+  "loadMs": 49,
+  "title": "Estudio — 24SHOOTS",
+  "desc": "24SHOOTS es un estudio creativo de contenido y comunicación visual con base en Valencia. Trabajamos para marcas, instituciones y agencias de eventos:…",
+  "canon": "https://24shoots.es/estudio",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Estudio — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "24SHOOTS es un estudio creativo de contenido y comunicación visual con base en Valencia. Trabajamos para marcas, instituciones y agencias de eventos:…"
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Estudio"
+  ],
+  "h2": 4,
+  "forms": 0,
+  "ctas": 4,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 9,
+  "noalt": 0,
+  "words": 203,
+  "links": 29,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 3033,
+  "transferKB": 61,
+  "reqs": 49,
+  "dcl": 41,
+  "load": 44
+ },
+ {
+  "dev": "m",
+  "name": "contacto",
+  "url": "/contacto",
+  "status": null,
+  "frames": 4,
+  "loadMs": 30,
+  "title": "Cuéntanos tu proyecto — 24SHOOTS",
+  "desc": "Cuéntanos tu evento, contenido o campaña. Estudio creativo en Valencia. info@24shoots.es",
+  "canon": "https://24shoots.es/contacto",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "Cuéntanos tu proyecto — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Cuéntanos tu evento, contenido o campaña. Estudio creativo en Valencia. info@24shoots.es"
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Cuéntanos tu proyecto"
+  ],
+  "h2": 2,
+  "forms": 1,
+  "ctas": 3,
+  "mailto": 3,
+  "tel": 3,
+  "wa": 1,
+  "imgs": 1,
+  "noalt": 0,
+  "words": 143,
+  "links": 32,
+  "social": 2,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 2424,
+  "transferKB": 48,
+  "reqs": 41,
+  "dcl": 24,
+  "load": 27
+ },
+ {
+  "dev": "m",
+  "name": "privacidad",
+  "url": "/privacidad",
+  "status": null,
+  "frames": 4,
+  "loadMs": 32,
+  "title": "Política de privacidad — 24SHOOTS",
+  "desc": "Javier Renovell, NIF 26761401G, [pendiente de completar]. Contacto: info@24shoots.es.",
+  "canon": "https://24shoots.es/privacidad",
+  "robots": "noindex, follow",
+  "og": {
+   "title": "Política de privacidad — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Javier Renovell, NIF 26761401G, [pendiente de completar]. Contacto: info@24shoots.es."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Política de privacidad"
+  ],
+  "h2": 6,
+  "forms": 0,
+  "ctas": 3,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 0,
+  "noalt": 0,
+  "words": 243,
+  "links": 27,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 2192,
+  "transferKB": 48,
+  "reqs": 40,
+  "dcl": 23,
+  "load": 28
+ },
+ {
+  "dev": "m",
+  "name": "aviso-legal",
+  "url": "/aviso-legal",
+  "status": null,
+  "frames": 3,
+  "loadMs": 32,
+  "title": "Aviso legal — 24SHOOTS",
+  "desc": "En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE): titular del sitio, Javier Renove",
+  "canon": "https://24shoots.es/aviso-legal",
+  "robots": "noindex, follow",
+  "og": {
+   "title": "Aviso legal — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE): titular del sitio, Javier Renove"
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Aviso legal"
+  ],
+  "h2": 5,
+  "forms": 0,
+  "ctas": 3,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 0,
+  "noalt": 0,
+  "words": 194,
+  "links": 27,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 1907,
+  "transferKB": 48,
+  "reqs": 40,
+  "dcl": 27,
+  "load": 29
+ },
+ {
+  "dev": "m",
+  "name": "cookies",
+  "url": "/cookies",
+  "status": null,
+  "frames": 3,
+  "loadMs": 34,
+  "title": "Política de cookies — 24SHOOTS",
+  "desc": "Este sitio no instala cookies publicitarias, analíticas ni de terceros. Por eso no te mostramos un banner de consentimiento.",
+  "canon": "https://24shoots.es/cookies",
+  "robots": "noindex, follow",
+  "og": {
+   "title": "Política de cookies — 24SHOOTS",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Este sitio no instala cookies publicitarias, analíticas ni de terceros. Por eso no te mostramos un banner de consentimiento."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Política de cookies"
+  ],
+  "h2": 3,
+  "forms": 0,
+  "ctas": 3,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 0,
+  "noalt": 0,
+  "words": 152,
+  "links": 27,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 1562,
+  "transferKB": 48,
+  "reqs": 40,
+  "dcl": 28,
+  "load": 31
+ },
+ {
+  "dev": "m",
+  "name": "home-en",
+  "url": "/en",
+  "status": null,
+  "frames": 13,
+  "loadMs": 60,
+  "title": "24SHOOTS — Strategy and audiovisual content for brands · Valencia",
+  "desc": "Content studio in Valencia: strategy, film, photo and social media for brands, businesses and people. We think it, we shoot it, we make it work.",
+  "canon": "https://24shoots.es/en",
+  "robots": "noindex, nofollow",
+  "og": {
+   "title": "24SHOOTS — Strategy and audiovisual content for brands · Valencia",
+   "image": "https://24shoots.es/og/default.jpg",
+   "desc": "Content studio in Valencia: strategy, film, photo and social media for brands, businesses and people. We think it, we shoot it, we make it work."
+  },
+  "tw": "summary_large_image",
+  "hreflang": [
+   "es",
+   "en",
+   "x-default"
+  ],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "We think it. We shoot it.We make it work."
+  ],
+  "h2": 7,
+  "forms": 0,
+  "ctas": 5,
+  "mailto": 3,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 17,
+  "noalt": 0,
+  "words": 590,
+  "links": 48,
+  "social": 5,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 8938,
+  "transferKB": 1299,
+  "reqs": 82,
+  "dcl": 43,
+  "load": 56
+ },
+ {
+  "dev": "m",
+  "name": "404",
+  "url": "/no-existe",
+  "status": null,
+  "frames": 2,
+  "loadMs": 119,
+  "title": "404 — Este plano no existe. — 24SHOOTS",
+  "desc": null,
+  "canon": null,
+  "robots": "index, follow",
+  "og": {
+   "title": null,
+   "image": null,
+   "desc": null
+  },
+  "tw": null,
+  "hreflang": [],
+  "jsonld": [
+   "graph"
+  ],
+  "h1": [
+   "Este plano no existe."
+  ],
+  "h2": 0,
+  "forms": 0,
+  "ctas": 3,
+  "mailto": 2,
+  "tel": 2,
+  "wa": 0,
+  "imgs": 0,
+  "noalt": 0,
+  "words": 65,
+  "links": 28,
+  "social": 1,
+  "newsletter": false,
+  "sw": 390,
+  "iw": 390,
+  "H": 1274,
+  "transferKB": 48,
+  "reqs": 40,
+  "dcl": 65,
+  "load": 113
+ }
+]
