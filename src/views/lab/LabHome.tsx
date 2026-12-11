@@ -219,3 +219,120 @@ export function LabHomeB({ locale }: { locale: Locale }) {
     </>
   );
 }
+
+/* ---------- Proposal C — funnel: attract → interest → convince → prove → convert ---------- */
+const C = {
+  h1: "Contenido audiovisual que impulsa tu marca",
+  lead: "Estudio creativo de contenido y comunicación visual para marcas. Lo pensamos, lo grabamos y lo entregamos el mismo equipo.",
+  quote: "Pedir presupuesto",
+  see: "Ver trabajos",
+  needKicker: "Qué necesitas contar",
+  needTitle: "¿Qué necesitas contar?",
+  needText: "Elige el área que encaja con tu proyecto y cuéntanos el resto.",
+  proofKicker: "Proyectos reales",
+  proofTitle: "Lo que ya hemos contado",
+  proofMore: "Ver todos los trabajos",
+  closeKicker: "Siguiente paso",
+  closeTitle: "Cuéntanos tu proyecto y te preparamos una propuesta",
+  closeText: "Qué es, cuándo es y para quién. Te responde una persona del equipo.",
+};
+const proof: { slug: string; img: string; alt: string }[] = [
+  { slug: "huhtamaki-50", img: "/media/huhtamaki-50/stills/01.jpg", alt: "Vista aérea de la planta de Huhtamaki durante su 50 aniversario" },
+  { slug: "imperia-scm", img: "/media/imperia-scm/stills/07.jpg", alt: "Escenario de un congreso con pantalla y bóvedas iluminadas" },
+  { slug: "premios-isabel-ferrer", img: "/media/premios-isabel-ferrer/stills/03.jpg", alt: "Sala de una gala con tubos de luz de colores y público" },
+];
+
+export function LabHomeC({ locale }: { locale: Locale }) {
+  const contact = href.page(locale, "contact");
+  return (
+    <>
+      {/* 1 · ATRAER */}
+      <header className="ld-hero hm-hero hm-hero-c">
+        <Image src="/media/home/hero-wide.jpg" alt="Montaje de proyectos reales: Oceans Social Club, Alex Navarro y Physem VLC" fill priority sizes="100vw" quality={82} className="object-cover" />
+        <div className="ld-hero-in wrap">
+          <p className="t-mono text-rec">24SHOOTS / Valencia</p>
+          <h1 className="t-credit">{C.h1}</h1>
+          <p className="t-lead">{C.lead}</p>
+          <div className="hm-ctas">
+            <Link href={contact} className="cta-slab">
+              <span>{C.quote}</span>
+              <span aria-hidden>→</span>
+            </Link>
+            <Link href={href.page(locale, "work")} className="cta-slab cta-slab--ghost">
+              <span>{C.see}</span>
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* 2 · INTERESAR */}
+      <section className="ld-deck" aria-labelledby="hmc-need">
+        <div className="wrap">
+          <p className="t-mono text-rec">{C.needKicker}</p>
+          <h2 id="hmc-need" className="t-credit hm-h2 hm-light">
+            {C.needTitle}
+          </h2>
+          <p className="hm-sub">{C.needText}</p>
+          <LabPackDeck packs={serviceDeck(locale)} label={C.needTitle} ctaLabel="Pedir presupuesto" dotsLabel="Elegir servicio" />
+        </div>
+      </section>
+
+      {/* 3 · CONVENCER */}
+      <Method locale={locale} />
+
+      {/* 4 · DEMOSTRAR */}
+      <section className="hm-work" aria-labelledby="hmc-proof">
+        <div className="wrap">
+          <p className="t-mono text-rec">{C.proofKicker}</p>
+          <h2 id="hmc-proof" className="t-credit hm-h2">
+            {C.proofTitle}
+          </h2>
+          <ul className="hm-proof">
+            {proof.map((p) => {
+              const c = cases.find((x) => x.slug === p.slug)!;
+              return (
+                <li key={p.slug}>
+                  <Link href={href.case(locale, p.slug)} className="hm-tile hm-tile--p">
+                    <Image src={p.img} alt={p.alt} fill sizes="(min-width: 861px) 33vw, 82vw" quality={82} className="object-cover" />
+                    <span className="hm-tile-t">
+                      <b className="t-credit">{c.client}</b>
+                      <small className="t-mono">{c.kind[locale]}</small>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href={href.page(locale, "work")} className="cta-slab cta-slab--ghost hm-all">
+            <span>{C.proofMore}</span>
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 5 · CONVERTIR */}
+      <section className="hm-convert" aria-labelledby="hmc-close">
+        <div className="wrap">
+          <p className="t-mono">{C.closeKicker}</p>
+          <h2 id="hmc-close" className="t-credit">
+            {C.closeTitle}
+          </h2>
+          <p className="hm-convert-p">{C.closeText}</p>
+          <div className="hm-convert-act">
+            <Link href={contact} className="cta-slab cta-slab--ink">
+              <span>{C.quote}</span>
+              <span aria-hidden>→</span>
+            </Link>
+            <a href="mailto:info@24shoots.es" className="hm-convert-mail">
+              info@24shoots.es
+            </a>
+          </div>
+        </div>
+      </section>
+      <p className="wrap lb-note t-mono hm-note">
+        Propuesta C · embudo. El titular y los textos de los apartados 2, 4 y 5 son nuevos. <Pend>Pendiente de aprobación: textos y diseño</Pend>
+      </p>
+    </>
+  );
+}
