@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { t } from "@/content/copy";
 import { href, type Locale } from "@/lib/i18n";
@@ -29,6 +30,7 @@ export function ContactForm({ locale, idPrefix = "cf", tone = "ink" }: { locale:
   const [sentTo, setSentTo] = useState("");
   const [pack, setPack] = useState("");
   const [type, setType] = useState("");
+  const router = useRouter();
   const started = useRef<number>(0);
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLParagraphElement>(null);
@@ -82,6 +84,7 @@ export function ContactForm({ locale, idPrefix = "cf", tone = "ink" }: { locale:
         setSentTo(data.email);
         setStatus("sent");
         form.reset();
+        router.push(href.page(locale, "thanks"));
         return;
       }
       if (body.errors) {

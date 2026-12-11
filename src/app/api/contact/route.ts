@@ -118,9 +118,10 @@ export async function POST(req: NextRequest) {
 
   // Where to send people back when the form was posted without JavaScript.
   const back = (ok: boolean) => {
+    if (ok) return NextResponse.redirect(new URL(input.locale === "en" ? "/en/thanks" : "/gracias", req.url), 303);
     const ref = req.headers.get("referer");
     const url = new URL(ref && new URL(ref).host === req.nextUrl.host ? ref : input.locale === "en" ? "/en/contact" : "/contacto", req.url);
-    url.searchParams.set("enviado", ok ? "1" : "0");
+    url.searchParams.set("enviado", "0");
     url.hash = "contacto";
     return NextResponse.redirect(url, 303);
   };

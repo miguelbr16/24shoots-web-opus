@@ -11,6 +11,7 @@ const segments = {
   services: { es: "servicios", en: "services" },
   studio: { es: "estudio", en: "studio" },
   contact: { es: "contacto", en: "contact" },
+  thanks: { es: "gracias", en: "thanks" },
   legal: { es: "aviso-legal", en: "legal-notice" },
   privacy: { es: "privacidad", en: "privacy" },
   cookies: { es: "cookies", en: "cookies" },
